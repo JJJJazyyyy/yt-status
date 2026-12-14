@@ -277,12 +277,18 @@ colsBox.addEventListener('click',e=>{const k=e.target.closest('[data-up]');if(!k
  setTimeout(()=>hlChart(k.dataset.up),350);setTimeout(()=>hlChart(null),2600)});
 
 // ───────── 채널 열 ─────────
+// 전일 대비: 어제(한국 날짜) 마지막 기록과 지금 값 비교. 어제 기록이 없으면(첫날) 오늘 첫 기록과 비교
+function dayDelta(c,key){
+ const s=c.snaps||[],now=c[key];if(!s.length||now==null)return null;
+ const td=TODAY();let base=null;for(const x of s){if(dayKey(x.t)<td)base=x}
+ if(base)return {d:now-base[key],lab:'전일 대비',y:true};
+ const first=s.find(x=>dayKey(x.t)===td)||s[0];return {d:now-first[key],lab:`오늘 ${hm(first.t)}부터`,y:false};
+}
+const sgn=d=>d>0?'+'+fmt(d):d<0?'−'+fmt(-d):'±0';
 function delta(c,key){
- const s=c.snaps||[];if(s.length<2)return '<div class="d">어제 대비: 기록 쌓이는 중</div>';
- const target=Date.now()-864e5;let base=null;for(const x of s){if(new Date(x.t)<=target)base=x}
- const lab=base?'어제 대비':'기록 시작 대비';base=base||s[0];const d=s.at(-1)[key]-base[key];
- if(!d)return `<div class="d">${lab} 변화 없음</div>`;
- return `<div class="d ${d>0?'up':'down'}">${lab} ${d>0?'▲':'▼'} ${fmt(Math.abs(d))}</div>`;
+ const r=dayDelta(c,key);if(!r)return '<div class="d">전일 대비: 기록 쌓이는 중</div>';
+ if(!r.d)return `<div class="d">${r.lab} 변화 없음</div>`;
+ return `<div class="d ${r.d>0?'up':'down'}">${r.lab} ${r.d>0?'▲':'▼'} ${fmt(Math.abs(r.d))}</div>`;
 }
 function column(c){
  const a=ACC[c.id]||'#6b7085',vids=c.videos||[],td=TODAY(),yd=YDAY();
@@ -351,6 +357,7 @@ const PIP_CSS=`*{box-sizing:border-box}a{color:inherit;text-decoration:none}.chl
 .cell{flex:1;min-width:0;display:flex;gap:8px;align-items:center;padding:0 12px;height:46px;box-shadow:inset 0 -3px 0 var(--a);border-right:1px solid #eceef3}
 .cell img{width:30px;height:30px;border-radius:50%;flex:none}.cell .nm{font-weight:800;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px}
 .v{display:flex;gap:8px;font-size:11.5px;color:#6b7085;white-space:nowrap}.v b{color:#151826}.v .hot{color:#e11d2e;font-weight:700}
+i{font-style:normal;font-weight:700;font-size:.92em;color:#9aa0b2;margin-left:2px}i.u{color:#059669}i.dn{color:#e11d2e}
 .nb{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:#e11d2e;border-radius:5px;padding:1px 6px;animation:nb 1s ease-in-out infinite alternate}
 @keyframes nb{to{background:#ff5a67}}
 .cell.new,.h.new{animation:fl .5s ease-in-out 6 alternate;background:#fff1f2}@keyframes fl{from{background:#fff}to{background:#ffd5da}}
@@ -364,6 +371,7 @@ const PIP_CSS=`*{box-sizing:border-box}a{color:inherit;text-decoration:none}.chl
 .it img{width:84px;height:47px;border-radius:5px;object-fit:cover;flex:none;background:#eee}.x{min-width:0}
 .tt{font-size:12px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.s{font-size:10.5px;color:#6b7085;margin-top:2px}.s b{color:#e11d2e}`;
 function pipSwitch(){return `<div class="sw"><button data-style="bar" class="${pipStyle==='bar'?'on':''}">한 줄</button><button data-style="list" class="${pipStyle==='list'?'on':''}">목록</button></div>`}
+function pd(c){const r=dayDelta(c,'subs');if(!r)return '';return `<i class="${r.d>0?'u':r.d<0?'dn':''}" title="${r.lab}">(${sgn(r.d)})</i>`}
 function renderPip(){
  if(!pipWin||!DATA)return;
  const chs=DATA.channels,fresh=v=>Date.now()-new Date(v.published)<60*6e4;
@@ -372,9 +380,9 @@ function renderPip(){
   h=`<div class="bar">`+chs.map(c=>{const v0=(c.videos||[])[0],nt=(c.videos||[]).filter(isToday).length;
    const un=(UNREAD[c.id]||[]).length;
    return `<div class="cell${un?' new':''}" data-ack="${c.id}" style="--a:${ACC[c.id]}" title="${esc(v0?'최근: '+v0.title:'')}"><a class="chl" href="${esc(c.url)}" target="_blank" title="유튜브 채널 열기"><img src="${esc(c.avatar)}" referrerpolicy="no-referrer"></a><div style="min-width:0"><a class="nm chl" href="${esc(c.url)}" target="_blank" title="유튜브 채널 열기">${esc(c.title)}${v0&&fresh(v0)?'<span class="dot" title="1시간 안에 새 영상"></span>':''}</a>
-    <div class="v"><b>${esc(c.subsText||fmt(c.subs))}</b><span class="${nt?'hot':''}">오늘 ${nt}편</span>${un?`<em class="nb">NEW +${un}</em>`:`<span>${v0?ago(v0.published):'—'}</span>`}</div></div></div>`}).join('')+pipSwitch()+`</div>`;
+    <div class="v"><b>${esc(c.subsText||fmt(c.subs))}${pd(c)}</b><span class="${nt?'hot':''}">오늘 ${nt}편</span>${un?`<em class="nb">NEW +${un}</em>`:`<span>${v0?ago(v0.published):'—'}</span>`}</div></div></div>`}).join('')+pipSwitch()+`</div>`;
  }else{
-  h=`<div class="top">유튜브 현황 · <b>${hm(DATA.updated)}</b> 확인${pipSwitch()}</div><div class="list">`+chs.map(c=>`<div class="h${(UNREAD[c.id]||[]).length?' new':''}" data-ack="${c.id}" style="--a:${ACC[c.id]}"><a class="chl" href="${esc(c.url)}" target="_blank" title="유튜브 채널 열기"><img src="${esc(c.avatar)}" referrerpolicy="no-referrer">${esc(c.title)}</a>${(UNREAD[c.id]||[]).length?`<em class="nb">NEW +${UNREAD[c.id].length}</em>`:''}<span>구독 ${esc(c.subsText||fmt(c.subs))}</span></div>`+
+  h=`<div class="top">유튜브 현황 · <b>${hm(DATA.updated)}</b> 확인${pipSwitch()}</div><div class="list">`+chs.map(c=>`<div class="h${(UNREAD[c.id]||[]).length?' new':''}" data-ack="${c.id}" style="--a:${ACC[c.id]}"><a class="chl" href="${esc(c.url)}" target="_blank" title="유튜브 채널 열기"><img src="${esc(c.avatar)}" referrerpolicy="no-referrer">${esc(c.title)}</a>${(UNREAD[c.id]||[]).length?`<em class="nb">NEW +${UNREAD[c.id].length}</em>`:''}<span>구독 ${esc(c.subsText||fmt(c.subs))}${pd(c)}</span></div>`+
    (c.videos||[]).slice(0,2).map(v=>`<a class="it ${isToday(v)?'td':''} ${(UNREAD[c.id]||[]).includes(v.id)?'nv':''}" href="${vurl(v)}" target="_blank"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg"><div class="x"><div class="tt">${esc(v.title)}</div>
     <div class="s">${isToday(v)?'<b>오늘</b> ':''}${md(v.published)} ${hm(v.published)} · 조회 ${fmt(v.views)} · 댓글 ${fmt(v.comments)}</div></div></a>`).join('')).join('')+`</div>`;
  }
