@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>유튜브 채널 현황판</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#14161a;--sub:#6b7280;--line:#e5e7eb;--red:#e11d2e;--up:#0f9d58;--down:#d93025;--chip:#f1f2f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-feature-settings:"tnum";-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.updated{color:var(--sub);font-size:13px}
+.updated b{color:var(--ink);font-weight:600}
+.banner{display:none;align-items:center;gap:10px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:14px}
+.banner.on{display:flex}
+.banner .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #fecdd3;flex:none}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card.stale{opacity:.7}
+.ch{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.ch img{width:44px;height:44px;border-radius:50%;background:var(--chip);flex:none}
+.ch a{color:inherit;text-decoration:none}
+.ch .name{font-weight:700;font-size:17px;letter-spacing:-.01em}
+.ch .handle{color:var(--sub);font-size:12.5px}
+.big{display:flex;gap:24px;margin-bottom:16px}
+.big .lab{color:var(--sub);font-size:12.5px;margin-bottom:2px}
+.big .val{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.big .val small{font-size:14px;font-weight:600;color:var(--sub);margin-left:2px}
+.delta{font-size:12px;font-weight:600;margin-top:2px;min-height:15px}
+.delta.up{color:var(--up)}.delta.down{color:var(--down)}.delta.flat{color:var(--sub);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:14px;gap:8px}
+.stats .lab{color:var(--sub);font-size:12px}
+.stats .val{font-size:16px;font-weight:700;margin-top:2px}
+.stats .val.late{color:var(--down)}
+.stats .val .hint{display:block;font-size:11.5px;font-weight:500;color:var(--sub)}
+.warn{margin-top:12px;font-size:12px;color:var(--down)}
+.listhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+h2{margin:0;font-size:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.table{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:grid;grid-template-columns:120px 1fr 110px 80px 70px 60px;gap:14px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:none}
+.row.head{background:#fafafa;color:var(--sub);font-size:12px;padding-top:10px;padding-bottom:10px}
+.row .num{text-align:right;font-weight:600;font-size:14px}
+.row.head .num{font-weight:500}
+.thumb{position:relative;width:120px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--chip)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.title a{color:inherit;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.title a:hover{text-decoration:underline}
+.meta{display:flex;gap:6px;align-items:center;margin-top:5px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--chip);color:#374151}
+.tag.new{background:var(--red);color:#fff}
+.tag.short{background:#111;color:#fff}
+.date{font-size:13px}
+.date small{display:block;color:var(--sub);font-size:11.5px}
+.dim{color:#c0c4cc;font-weight:500}
+.mlab{display:none}
+footer{margin-top:22px;color:var(--sub);font-size:12px;line-height:1.7}
+@media (max-width:920px){.cards{grid-template-columns:1fr}}
+@media (max-width:720px){
+ .row.head{display:none}
+ .row{grid-template-columns:96px 1fr;grid-template-areas:"t ti" "t d" "n n";row-gap:6px}
+ .thumb{width:96px;grid-area:t}
+ .title{grid-area:ti}
+ .row .date{grid-area:d}
+ .nums{grid-area:n;display:flex;gap:16px}
+ .row .num{text-align:left;font-size:13px}
+ .mlab{display:inline;color:var(--sub);font-weight:500;margin-right:3px}
+}
+@media (min-width:721px){.nums{display:contents}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <h1>유튜브 채널 현황판</h1>
+  <div class="updated" id="updated">불러오는 중…</div>
+ </header>
+ <div class="banner" id="banner"><span class="dot"></span><span id="bannerText"></span></div>
+ <section class="cards" id="cards"></section>
+ <div class="listhead">
+  <h2>최근 업로드</h2>
+  <div class="tabs" id="tabs"></div>
+ </div>
+ <div class="table" id="list"></div>
+ <footer>
+  · 구독자 수는 유튜브가 반올림해 보여 주는 값입니다(예: 1.35천명). 어제 대비 변화도 그 기준입니다.<br>
+  · 최근 업로드는 채널마다 최근 15편까지 보입니다. 댓글 수는 채널별 최근 10편만 매시간 새로 읽습니다.<br>
+  · 7일·30일 업로드 수 뒤의 '+'는 기록이 아직 그 기간을 다 덮지 못해 실제로는 더 많을 수 있다는 뜻입니다.<br>
+  · <b>NEW</b> = 최근 24시간 안에 올라온 영상. 1시간마다 자동으로 새로 고칩니다.
+ </footer>
+</div>
+<script>
+const fmt=n=>n==null?'—':n.toLocaleString('ko-KR');
+const kst=s=>new Date(s).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+function ago(s){const m=(Date.now()-new Date(s))/6e4;if(m<60)return Math.max(1,Math.round(m))+'분 전';const h=m/60;if(h<24)return Math.round(h)+'시간 전';return Math.round(h/24)+'일 전'}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let DATA=null,TAB='all';
+function delta(hist,key){
+ if(!hist||hist.length<2)return '<div class="delta flat">어제 기록 쌓이는 중</div>';
+ const d=hist.at(-1)[key]-hist.at(-2)[key];
+ if(!d)return '<div class="delta flat">어제와 같음</div>';
+ return `<div class="delta ${d>0?'up':'down'}">어제보다 ${d>0?'▲':'▼'} ${fmt(Math.abs(d))}</div>`;
+}
+function render(){
+ const d=DATA,now=Date.now();
+ document.getElementById('updated').innerHTML=`마지막 갱신 <b>${kst(d.updated)}</b> (${ago(d.updated)})`;
+ const fresh=[];
+ d.channels.forEach(c=>(c.videos||[]).forEach(v=>{if(now-new Date(v.published)<864e5)fresh.push({c,v})}));
+ const b=document.getElementById('banner');
+ b.classList.toggle('on',fresh.length>0);
+ document.getElementById('bannerText').textContent=`최근 24시간 새 영상 ${fresh.length}편 — `+[...new Set(fresh.map(x=>x.c.title))].join(', ');
+ document.getElementById('cards').innerHTML=d.channels.map(c=>{
+  const lateH=c.lastUpload?(now-new Date(c.lastUpload))/36e5:999;
+  return `<article class="card ${c.ok===false?'stale':''}">
+   <div class="ch"><img src="${esc(c.avatar)}" alt="" referrerpolicy="no-referrer">
+    <div><a class="name" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a><div class="handle">@${esc(c.handle)}</div></div></div>
+   <div class="big">
+    <div><div class="lab">구독자</div><div class="val">${esc(c.subsText||fmt(c.subs))}</div>${delta(c.history,'subs')}</div>
+    <div><div class="lab">총조회수</div><div class="val">${fmt(c.views)}<small>회</small></div>${delta(c.history,'views')}</div>
+   </div>
+   <div class="stats">
+    <div><div class="lab">최근 7일</div><div class="val">${c.uploads7??'—'}${c.exact7===false?'+':''}편</div></div>
+    <div><div class="lab">최근 30일</div><div class="val">${c.uploads30??'—'}${c.exact30===false?'+':''}편</div></div>
+    <div><div class="lab">마지막 업로드</div><div class="val ${lateH>48?'late':''}">${c.lastUpload?ago(c.lastUpload):'—'}<span class="hint">${c.lastUpload?kst(c.lastUpload):''}</span></div></div>
+   </div>
+   <div class="stats" style="border-top:none;padding-top:10px"><div><div class="lab">전체 동영상</div><div class="val">${fmt(c.videoCount)}개</div></div></div>
+   ${c.ok===false?'<div class="warn">이번 갱신에서 이 채널을 못 읽어 지난 값을 보여 줍니다.</div>':''}
+  </article>`}).join('');
+ document.getElementById('tabs').innerHTML=[['all','전체'],...d.channels.map(c=>[c.id,c.title])].map(([k,t])=>`<button class="${TAB===k?'on':''}" data-k="${k}">${esc(t)}</button>`).join('');
+ document.querySelectorAll('#tabs button').forEach(x=>x.onclick=()=>{TAB=x.dataset.k;render()});
+ const rows=[];
+ d.channels.forEach(c=>{if(TAB==='all'||TAB===c.id)(c.videos||[]).forEach(v=>rows.push({c,v}))});
+ rows.sort((a,b)=>new Date(b.v.published)-new Date(a.v.published));
+ document.getElementById('list').innerHTML=`<div class="row head"><div></div><div>제목</div><div>올린 날짜</div><div class="num">조회수</div><div class="num">좋아요</div><div class="num">댓글</div></div>`+
+  rows.map(({c,v})=>{const isNew=now-new Date(v.published)<864e5;const url=v.short?`https://www.youtube.com/shorts/${v.id}`:`https://www.youtube.com/watch?v=${v.id}`;
+   return `<div class="row"><a class="thumb" href="${url}" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt=""></a>
+    <div class="title"><a href="${url}" target="_blank" rel="noopener">${esc(v.title)}</a>
+     <div class="meta">${isNew?'<span class="tag new">NEW</span>':''}${v.short?'<span class="tag short">쇼츠</span>':''}<span>${esc(c.title)}</span></div></div>
+    <div class="date">${kst(v.published)}<small>${ago(v.published)}</small></div>
+    <div class="nums"><div class="num"><span class="mlab">조회</span>${fmt(v.views)}</div><div class="num"><span class="mlab">좋아요</span>${fmt(v.likes)}</div><div class="num">${v.comments==null?'<span class="dim">—</span>':'<span class="mlab">댓글</span>'+fmt(v.comments)}</div></div></div>`}).join('');
+}
+async function load(){
+ try{const r=await fetch('data.json?t='+Date.now());DATA=await r.json();render()}
+ catch(e){document.getElementById('updated').textContent='데이터를 불러오지 못했습니다.'}
+}
+load();setInterval(load,5*60*1000);setInterval(()=>DATA&&render(),60*1000);
+</script>
+</body>
+</html>
