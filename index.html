@@ -43,6 +43,11 @@ h1{margin:0;font-size:26px;letter-spacing:-.02em}
 #chart a{cursor:pointer}
 .seg button{white-space:nowrap}
 @media (max-width:700px){.tabs{gap:16px}.tabs button{font-size:14px}.seg{margin-left:0;width:100%;overflow-x:auto}.wide{padding:14px 14px 16px}}
+#chart [data-go]{cursor:pointer}
+.kpi.s[data-up]{cursor:pointer}.kpi.s[data-up]:hover .k{background:#eef1f7}
+.flash{animation:flz 2.2s ease-out}
+@keyframes flz{0%,30%{box-shadow:0 0 0 3px var(--a,#1C64F2),0 0 0 9px color-mix(in srgb,var(--a,#1C64F2) 18%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.g.flash{border-radius:12px}
 .empty{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--sub);font-size:14px;background:#f8f9fc;border-radius:12px;text-align:center}
 .empty small{color:var(--mute)}
 /* 채널 열 */
@@ -124,6 +129,8 @@ const p2=n=>String(n).padStart(2,'0');
 const hm=s=>{const d=kd(s);return p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())};
 const WD='일월화수목금토';
 const md=s=>{const d=kd(s);return p2(d.getUTCMonth()+1)+'.'+p2(d.getUTCDate())+'('+WD[d.getUTCDay()]+')'};
+// 'MM-DD' → 'YYYY-MM-DD'
+const fk=k=>{const a=k.split('-').map(Number);if(a.length===3)return k;const n=kd(new Date().toISOString());let y=n.getUTCFullYear();if(a[0]>n.getUTCMonth()+1)y--;return y+'-'+p2(a[0])+'-'+p2(a[1])};
 // 'MM-DD' 또는 'YYYY-MM-DD' → '12.13(일)'
 const mdk=k=>{const a=k.split('-').map(Number);let y,m,d;if(a.length===3)[y,m,d]=a;else{[m,d]=a;const n=kd(new Date().toISOString());y=n.getUTCFullYear();if(m>n.getUTCMonth()+1)y--}return p2(m)+'.'+p2(d)+'('+WD[new Date(Date.UTC(y,m-1,d)).getUTCDay()]+')'};
 const dayKey=s=>{const d=kd(s);return d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1)+'-'+p2(d.getUTCDate())};
@@ -151,9 +158,9 @@ function chartUploads(chs,W,H){ // 업로드 달력: 줄 = 채널, 칸 = 날짜
  chs.forEach((c,r)=>{const y=top+r*(rh+10),cy=y+rh/2,col=ACC[c.id],ud=(c.uploadsByDay||[]).slice(-cutN);const sum=ud.reduce((s,x)=>s+(x.n||0),0),unk=ud.some(x=>x.n==null);
   g+=`<a href="${esc(c.url)}" target="_blank">`+avs(c,16,cy,narrow?12:14)+(narrow?'':`<text data-ch="${c.id}" x="42" y="${cy-2}" font-size="14" font-weight="800" fill="#151826">${esc(c.title)}</text><text data-ch="${c.id}" x="42" y="${cy+15}" font-size="11.5" fill="#9aa0b2">@${esc(c.handle)}</text>`)+'</a>';
   ud.forEach((x,i)=>{const cx=L+cw*i+gap/2,w=cw-gap;
-   if(x.n==null){g+=`<rect data-ch="${c.id}" x="${cx}" y="${y}" width="${w}" height="${rh}" rx="8" fill="url(#hatch)" data-tip="${esc(`<b>${esc(c.title)}</b> ${mdk(x.d)} · 기록 전`)}"/>`;return}
+   if(x.n==null){g+=`<rect data-ch="${c.id}" x="${cx}" y="${y}" width="${w}" height="${rh}" rx="8" fill="url(#hatch)" data-go="col-${c.id}" data-tip="${esc(`<b>${esc(c.title)}</b> ${mdk(x.d)} · 기록 전`)}"/>`;return}
    const op=x.n?.28+.72*x.n/mx:1;
-   g+=`<rect data-ch="${c.id}" x="${cx}" y="${y}" width="${w}" height="${rh}" rx="8" fill="${x.n?col:'#f3f4f7'}" fill-opacity="${op}" data-tip="${esc(`<b>${esc(c.title)}</b> ${mdk(x.d)}${i===n-1?' (오늘)':''} · ${x.n}편`)}"/>`;
+   g+=`<rect data-ch="${c.id}" x="${cx}" y="${y}" width="${w}" height="${rh}" rx="8" fill="${x.n?col:'#f3f4f7'}" fill-opacity="${op}" data-go="${x.n?`g-${c.id}-${fk(x.d)}`:`col-${c.id}`}" data-tip="${esc(`<b>${esc(c.title)}</b> ${mdk(x.d)}${i===n-1?' (오늘)':''} · ${x.n}편${x.n?'<br><span style=&quot;opacity:.7&quot;>눌러서 영상 보기</span>':''}`)}"/>`;
    if(x.n)g+=`<text data-ch="${c.id}" x="${cx+w/2}" y="${cy+5}" text-anchor="middle" font-size="14" font-weight="800" fill="${op>.55?'#fff':'#151826'}" pointer-events="none">${x.n}</text>`});
   g+=`<text data-ch="${c.id}" x="${W-4}" y="${cy-1}" text-anchor="end" font-size="17" font-weight="800" fill="#151826">${sum}${unk?'+':''}</text><text data-ch="${c.id}" x="${W-4}" y="${cy+15}" text-anchor="end" font-size="11" fill="#9aa0b2">${narrow?'7일':'14일 합계'}</text>`});
  return g;
@@ -161,9 +168,9 @@ function chartUploads(chs,W,H){ // 업로드 달력: 줄 = 채널, 칸 = 날짜
 function chartViewsNarrow(top,W,H){
  const rh=H/top.length,bw0=W-58-96,mx=top[0].v.views||1;let g='';
  top.forEach(({c,v},i)=>{const y=i*rh,col=ACC[c.id],w=Math.max(3,(v.views/mx)*bw0),tday=isToday(v);
-  g+=`<a href="${vurl(v)}" target="_blank" data-ch="${c.id}"><rect x="0" y="${y+1}" width="${W}" height="${rh-2}" rx="6" fill="${tday?'#fff5f5':'transparent'}"/><text x="6" y="${y+18}" font-size="12" font-weight="700" fill="#9aa0b2">${i+1}</text>`+avs(c,34,y+rh/2,9).replace(`<g data-ch="${c.id}">`,'<g>')+
+  g+=`<g data-go="v-${v.id}" data-ch="${c.id}"><rect x="0" y="${y+1}" width="${W}" height="${rh-2}" rx="6" fill="${tday?'#fff5f5':'transparent'}"/><text x="6" y="${y+18}" font-size="12" font-weight="700" fill="#9aa0b2">${i+1}</text>`+avs(c,34,y+rh/2,9).replace(`<g data-ch="${c.id}">`,'<g>')+
    `<text x="52" y="${y+17}" font-size="12.5" font-weight="600" fill="#151826">${esc(cut(v.title,Math.floor((W-60)/12.5)))}</text><rect x="52" y="${y+25}" width="${w}" height="9" rx="3" fill="${col}" fill-opacity="${tday?1:.8}"/>
-   <text x="${58+w}" y="${y+33}" font-size="12" font-weight="800" fill="#151826">${fmt(v.views)}<tspan font-weight="500" fill="${tday?'#e11d2e':'#9aa0b2'}" font-size="11"> ${tday?'오늘':md(v.published)}</tspan></text></a>`});
+   <text x="${58+w}" y="${y+33}" font-size="12" font-weight="800" fill="#151826">${fmt(v.views)}<tspan font-weight="500" fill="${tday?'#e11d2e':'#9aa0b2'}" font-size="11"> ${tday?'오늘':md(v.published)}</tspan></text></g>`});
  return g;
 }
 function chartViews(chs,W,H){ // 조회수 상위 10편
@@ -171,12 +178,12 @@ function chartViews(chs,W,H){ // 조회수 상위 10편
  if(W<700)return chartViewsNarrow(top,W,H);
  const rh=H/10,tw=Math.min(560,W*.42),bx=74+tw,bw0=W-bx-120,mx=top[0].v.views||1;let g='';
  top.forEach(({c,v},i)=>{const y=i*rh,cy=y+rh/2,col=ACC[c.id],w=Math.max(3,(v.views/mx)*bw0),tday=isToday(v);
-  g+=`<a href="${vurl(v)}" target="_blank" data-ch="${c.id}" data-tip="${esc(`<b>${fmt(v.views)}회</b> · ${esc(c.title)}${v.short?' · 쇼츠':''}<br>${md(v.published)} ${hm(v.published)} · 좋아요 ${fmt(v.likes)} · 댓글 ${fmt(v.comments)}<br>${esc(v.title)}`)}">
+  g+=`<g data-go="v-${v.id}" data-ch="${c.id}" data-tip="${esc(`<b>${fmt(v.views)}회</b> · ${esc(c.title)}${v.short?' · 쇼츠':''}<br>${md(v.published)} ${hm(v.published)} · 좋아요 ${fmt(v.likes)} · 댓글 ${fmt(v.comments)}<br>${esc(v.title)}<br><span style=&quot;opacity:.7&quot;>눌러서 아래 목록에서 보기</span>`)}">
    <rect x="0" y="${y+1}" width="${W}" height="${rh-2}" rx="6" fill="${tday?'#fff5f5':'transparent'}"/>
    <text x="10" y="${cy+4}" font-size="12" font-weight="700" fill="#9aa0b2">${i+1}</text>`+avs(c,40,cy,9).replace(`<g data-ch="${c.id}">`,'<g>')+
    `<text x="58" y="${cy+4}" font-size="13" font-weight="600" fill="#151826">${esc(cut(v.title,Math.floor(tw/12.5)))}</text>
    <rect x="${bx}" y="${cy-6}" width="${w}" height="12" rx="4" fill="${col}" fill-opacity="${tday?1:.8}"/>
-   <text x="${bx+w+10}" y="${cy+4}" font-size="13" font-weight="800" fill="#151826">${fmt(v.views)}<tspan font-weight="500" fill="#9aa0b2" font-size="11.5"> 회 · ${tday?'</tspan><tspan fill="#e11d2e" font-weight="700" font-size="11.5">오늘':md(v.published)}</tspan></text></a>`});
+   <text x="${bx+w+10}" y="${cy+4}" font-size="13" font-weight="800" fill="#151826">${fmt(v.views)}<tspan font-weight="500" fill="#9aa0b2" font-size="11.5"> 회 · ${tday?'</tspan><tspan fill="#e11d2e" font-weight="700" font-size="11.5">오늘':md(v.published)}</tspan></text></g>`});
  return g;
 }
 function chartTrend(chs,W,H,key){
@@ -196,7 +203,7 @@ function chartTrend(chs,W,H,key){
   g+=`<path data-ch="${c.id}" d="${d}" fill="none" stroke="${col}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>`;
   g+=`<circle data-ch="${c.id}" cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="4" fill="${col}" stroke="#fff" stroke-width="2"/>`;
   pts.forEach(p=>g+=`<circle data-ch="${c.id}" cx="${p[0]}" cy="${p[1]}" r="9" fill="transparent" data-tip="${esc(`<b>${esc(c.title)}</b> ${md(p[2].t)} ${hm(p[2].t)}<br>${key==='subs'?'구독자':'총조회수'} ${fmt(p[2][key])}${multi?` · 시작 대비 ${val(c,p[2])>=0?'+':''}${fmt(val(c,p[2]))}`:''}`)}"/>`)});
- ends.forEach(({c,s,y,v})=>{const x=L+iw+18;g+=avs(c,x,y,10)+`<text data-ch="${c.id}" x="${x+18}" y="${y-1}" font-size="13" font-weight="800" fill="#151826">${multi?(v>=0?'+':'')+fmt(v):fmt(s[key])}</text><text data-ch="${c.id}" x="${x+18}" y="${y+13}" font-size="11" fill="#9aa0b2">${esc(c.title)}</text>`});
+ ends.forEach(({c,s,y,v})=>{const x=L+iw+18;g+=`<g data-go="col-${c.id}">`+avs(c,x,y,10)+`<text data-ch="${c.id}" x="${x+18}" y="${y-1}" font-size="13" font-weight="800" fill="#151826">${multi?(v>=0?'+':'')+fmt(v):fmt(s[key])}</text><text data-ch="${c.id}" x="${x+18}" y="${y+13}" font-size="11" fill="#9aa0b2">${esc(c.title)}</text></g>`});
  return g;
 }
 function renderChart(){
@@ -225,6 +232,18 @@ chartBox.addEventListener('mouseover',e=>{const el=e.target.closest('[data-ch]')
  if(!el){chartBox.classList.remove('hl');return}chartBox.classList.add('hl');chartBox.querySelectorAll(`[data-ch="${el.dataset.ch}"]`).forEach(x=>x.classList.add('on'))});
 chartBox.addEventListener('mouseleave',()=>{chartBox.classList.remove('hl')});
 addEventListener('resize',()=>DATA&&renderChart());
+// ───────── 그래프 ↔ 아래 목록 연동 ─────────
+function jump(id){const el=document.getElementById(id);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});
+ el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2200)}
+chartBox.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){e.preventDefault();jump(t.dataset.go)}});
+function hlChart(id){chartBox.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));if(!id){chartBox.classList.remove('hl');return}
+ chartBox.classList.add('hl');chartBox.querySelectorAll(`[data-ch="${id}"]`).forEach(x=>x.classList.add('on'))}
+const colsBox=document.getElementById('grid');
+colsBox.addEventListener('mouseover',e=>{const c=e.target.closest('[data-colch]');if(c)hlChart(c.dataset.colch)});
+colsBox.addEventListener('mouseleave',()=>hlChart(null));
+colsBox.addEventListener('click',e=>{const k=e.target.closest('[data-up]');if(!k)return;
+ S.m=localStorage.ytM='uploads';renderChart();document.querySelector('.wide').scrollIntoView({behavior:'smooth',block:'start'});
+ setTimeout(()=>hlChart(k.dataset.up),350);setTimeout(()=>hlChart(null),2600)});
 
 // ───────── 채널 열 ─────────
 function delta(c,key){
@@ -240,19 +259,19 @@ function column(c){
  const lateH=c.lastUpload?(Date.now()-new Date(c.lastUpload))/36e5:999;
  const groups=new Map();vids.forEach(v=>{const k=dayKey(v.published);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(v)});
  let tl='';
- if(!groups.has(td))tl+=`<div class="g now"><div class="gl">오늘<span>0편</span></div><div class="emp">아직 업로드 없음 · 마지막 ${c.lastUpload?ago(c.lastUpload):'—'}</div></div>`;
+ if(!groups.has(td))tl+=`<div class="g now" id="g-${c.id}-${td}"><div class="gl">오늘<span>0편</span></div><div class="emp">아직 업로드 없음 · 마지막 ${c.lastUpload?ago(c.lastUpload):'—'}</div></div>`;
  for(const [k,vs] of groups){
   const lab=k===td?'오늘':k===yd?'어제':mdk(k);
-  tl+=`<div class="g ${k===td?'now':''}"><div class="gl">${lab}<span>${vs.length}편</span></div>`+vs.map(v=>`<a class="it" href="${vurl(v)}" target="_blank" rel="noopener"><span class="tm">${hm(v.published)}</span><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="">
+  tl+=`<div class="g ${k===td?'now':''}" id="g-${c.id}-${k}"><div class="gl">${lab}<span>${vs.length}편</span></div>`+vs.map(v=>`<a class="it" id="v-${v.id}" href="${vurl(v)}" target="_blank" rel="noopener"><span class="tm">${hm(v.published)}</span><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="">
     <div><div class="tt">${esc(v.title)}</div><div class="st">${v.short?'<span class="sh">쇼츠</span>':''}<span>조회 <b>${fmt(v.views)}</b></span><span>좋아요 <b>${fmt(v.likes)}</b></span><span>댓글 <b>${fmt(v.comments)}</b></span></div></div></a>`).join('')+'</div>';
  }
- return `<section class="col ${c.ok===false?'stale':''}" style="--a:${a}">
+ return `<section class="col ${c.ok===false?'stale':''}" id="col-${c.id}" data-colch="${c.id}" style="--a:${a}">
   <div class="hd"><a href="${esc(c.url)}" target="_blank" rel="noopener" title="유튜브 채널 열기"><img src="${esc(c.avatar)}" alt="" referrerpolicy="no-referrer"></a><div><a class="nm" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a><div class="handle">@${esc(c.handle)}</div></div>
    <span class="tn ${nToday?'on':''}">오늘 ${nToday}편</span></div>
   ${c.ok===false?'<div class="warn">이번 갱신에서 이 채널을 못 읽어 지난 값을 보여 줍니다.</div>':''}
   <div class="kpi"><div class="k"><div class="l">구독자</div><div class="v">${esc(c.subsText||fmt(c.subs))}</div>${delta(c,'subs')}</div>
    <div class="k"><div class="l">총조회수</div><div class="v">${fmt(c.views)}</div>${delta(c,'views')}</div></div>
-  <div class="kpi s"><div class="k"><div class="l">최근 7일</div><div class="v">${c.uploads7??'—'}${c.exact7===false?'+':''}편</div></div>
+  <div class="kpi s" data-up="${c.id}" title="눌러서 위 업로드 그래프로"><div class="k"><div class="l">최근 7일</div><div class="v">${c.uploads7??'—'}${c.exact7===false?'+':''}편</div></div>
    <div class="k"><div class="l">최근 30일</div><div class="v">${c.uploads30??'—'}${c.exact30===false?'+':''}편</div></div>
    <div class="k"><div class="l">마지막 업로드</div><div class="v ${lateH>48?'late':''}">${c.lastUpload?ago(c.lastUpload):'—'}</div></div></div>
   <div class="tl">${tl}</div></section>`;
@@ -267,8 +286,31 @@ function render(){
  document.getElementById('grid').innerHTML=d.channels.map(column).join('');
  renderPip();
 }
+// ───────── 새 영상 알아채기: 확인 전까지 NEW 표시 + 소리 + 윈도우 알림 + 탭 제목 ─────────
+const LS=(k,d)=>{try{return JSON.parse(localStorage[k])}catch(_){return d}};
+let UNREAD=LS('ytUnread',{});            // {채널id:[영상id…]}
+let actx=null;
+function chime(){if(localStorage.ytSound==='off')return;try{actx=actx||new AudioContext();actx.resume();const t=actx.currentTime;
+ [[880,0],[1318.5,.13]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.22,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.6);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.65)})}catch(_){}}
+function unreadN(){return Object.values(UNREAD).reduce((a,x)=>a+x.length,0)}
+function saveUnread(){localStorage.ytUnread=JSON.stringify(UNREAD);const n=unreadN();document.title=(n?`(${n}) 새 영상 · `:'')+'유튜브 채널 현황판'}
+function ackCh(id){if(!UNREAD[id])return;delete UNREAD[id];saveUnread();renderPip()}
+function checkNew(){
+ const all=DATA.channels.flatMap(c=>(c.videos||[]).map(v=>({c,v})));
+ let seen=LS('ytSeen',null);
+ if(!seen){localStorage.ytSeen=JSON.stringify(all.map(x=>x.v.id));return}   // 처음 연 날은 기준만 잡음
+ const fresh=all.filter(x=>!seen.includes(x.v.id)&&Date.now()-new Date(x.v.published)<36*3600e3);
+ if(fresh.length){
+  fresh.forEach(({c,v})=>{(UNREAD[c.id]=UNREAD[c.id]||[]).push(v.id)});saveUnread();chime();
+  if('Notification' in window&&Notification.permission==='granted')fresh.forEach(({c,v})=>{
+   const n=new Notification(`${c.title} 새 ${v.short?'쇼츠':'영상'}`,{body:v.title,icon:c.avatar,tag:v.id});
+   n.onclick=()=>{open(vurl(v),'_blank');n.close()}});
+ }
+ localStorage.ytSeen=JSON.stringify([...new Set([...seen,...all.map(x=>x.v.id)])].slice(-300));
+}
 async function load(){
- try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});DATA=await r.json();render()}
+ try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});DATA=await r.json();checkNew();render()}
  catch(e){document.getElementById('upd').textContent='데이터를 불러오지 못했습니다.'}
 }
 
@@ -281,30 +323,39 @@ const PIP_CSS=`*{box-sizing:border-box}a{color:inherit;text-decoration:none}.chl
 .cell{flex:1;min-width:0;display:flex;gap:8px;align-items:center;padding:0 12px;height:46px;box-shadow:inset 0 -3px 0 var(--a);border-right:1px solid #eceef3}
 .cell img{width:30px;height:30px;border-radius:50%;flex:none}.cell .nm{font-weight:800;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px}
 .v{display:flex;gap:8px;font-size:11.5px;color:#6b7085;white-space:nowrap}.v b{color:#151826}.v .hot{color:#e11d2e;font-weight:700}
+.nb{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:#e11d2e;border-radius:5px;padding:1px 6px;animation:nb 1s ease-in-out infinite alternate}
+@keyframes nb{to{background:#ff5a67}}
+.cell.new,.h.new{animation:fl .5s ease-in-out 6 alternate;background:#fff1f2}@keyframes fl{from{background:#fff}to{background:#ffd5da}}
+.h.new{border-radius:8px;padding:4px 6px;margin-left:-4px;margin-right:-4px}
+.it.nv{border-color:#e11d2e;box-shadow:0 0 0 2px #fecaca}
+.snd{border:0;background:none;font-size:15px;cursor:pointer;padding:4px;flex:none;opacity:.75}.snd:hover{opacity:1}
 .dot{width:7px;height:7px;border-radius:50%;background:#e11d2e;box-shadow:0 0 0 3px #fee2e2;animation:p 1.4s infinite}@keyframes p{50%{box-shadow:0 0 0 6px rgba(225,29,46,.12)}}
-.top{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #eef0f5;font-size:12px;color:#6b7085}.top b{color:#151826}.top .sw{margin-left:auto}
+.top{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #eef0f5;font-size:12px;color:#6b7085}.top b{color:#151826}.top .snd{margin-left:auto}
 .list{height:calc(100vh - 43px);overflow:auto;padding:2px 10px 10px}
 .h{display:flex;align-items:center;gap:7px;font-weight:800;font-size:13px;margin:12px 2px 6px}.h img{width:22px;height:22px;border-radius:50%;outline:2px solid var(--a);outline-offset:1px}.h span{margin-left:auto;font-weight:600;font-size:11.5px;color:#6b7085}
 .it{display:flex;gap:8px;padding:6px;border-radius:8px;margin-bottom:4px;border:1px solid #f0f1f5;color:inherit;text-decoration:none}.it.td{background:#fff4f4;border-color:#fecaca}
 .it img{width:84px;height:47px;border-radius:5px;object-fit:cover;flex:none;background:#eee}.x{min-width:0}
 .tt{font-size:12px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.s{font-size:10.5px;color:#6b7085;margin-top:2px}.s b{color:#e11d2e}`;
-function pipSwitch(){return `<div class="sw"><button data-style="bar" class="${pipStyle==='bar'?'on':''}">한 줄</button><button data-style="list" class="${pipStyle==='list'?'on':''}">목록</button></div>`}
+function pipSwitch(){const on=localStorage.ytSound!=='off';return `<button class="snd" data-snd title="새 영상 소리 ${on?'끄기':'켜기'}">${on?'🔔':'🔕'}</button><div class="sw"><button data-style="bar" class="${pipStyle==='bar'?'on':''}">한 줄</button><button data-style="list" class="${pipStyle==='list'?'on':''}">목록</button></div>`}
 function renderPip(){
  if(!pipWin||!DATA)return;
  const chs=DATA.channels,fresh=v=>Date.now()-new Date(v.published)<60*6e4;
  let h;
  if(pipStyle==='bar'){
   h=`<div class="bar">`+chs.map(c=>{const v0=(c.videos||[])[0],nt=(c.videos||[]).filter(isToday).length;
-   return `<div class="cell" style="--a:${ACC[c.id]}" title="${esc(v0?'최근: '+v0.title:'')}"><a class="chl" href="${esc(c.url)}" target="_blank" title="유튜브 채널 열기"><img src="${esc(c.avatar)}" referrerpolicy="no-referrer"></a><div style="min-width:0"><a class="nm chl" href="${esc(c.url)}" target="_blank" title="유튜브 채널 열기">${esc(c.title)}${v0&&fresh(v0)?'<span class="dot" title="1시간 안에 새 영상"></span>':''}</a>
-    <div class="v"><b>${esc(c.subsText||fmt(c.subs))}</b><span class="${nt?'hot':''}">오늘 ${nt}편</span><span>${v0?ago(v0.published):'—'}</span></div></div></div>`}).join('')+pipSwitch()+`</div>`;
+   const un=(UNREAD[c.id]||[]).length;
+   return `<div class="cell${un?' new':''}" data-ack="${c.id}" style="--a:${ACC[c.id]}" title="${esc(v0?'최근: '+v0.title:'')}"><a class="chl" href="${esc(c.url)}" target="_blank" title="유튜브 채널 열기"><img src="${esc(c.avatar)}" referrerpolicy="no-referrer"></a><div style="min-width:0"><a class="nm chl" href="${esc(c.url)}" target="_blank" title="유튜브 채널 열기">${esc(c.title)}${v0&&fresh(v0)?'<span class="dot" title="1시간 안에 새 영상"></span>':''}</a>
+    <div class="v"><b>${esc(c.subsText||fmt(c.subs))}</b><span class="${nt?'hot':''}">오늘 ${nt}편</span>${un?`<em class="nb">NEW +${un}</em>`:`<span>${v0?ago(v0.published):'—'}</span>`}</div></div></div>`}).join('')+pipSwitch()+`</div>`;
  }else{
-  h=`<div class="top">유튜브 현황 · <b>${hm(DATA.updated)}</b> 확인${pipSwitch()}</div><div class="list">`+chs.map(c=>`<div class="h" style="--a:${ACC[c.id]}"><a class="chl" href="${esc(c.url)}" target="_blank" title="유튜브 채널 열기"><img src="${esc(c.avatar)}" referrerpolicy="no-referrer">${esc(c.title)}</a><span>구독 ${esc(c.subsText||fmt(c.subs))}</span></div>`+
-   (c.videos||[]).slice(0,2).map(v=>`<a class="it ${isToday(v)?'td':''}" href="${vurl(v)}" target="_blank"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg"><div class="x"><div class="tt">${esc(v.title)}</div>
+  h=`<div class="top">유튜브 현황 · <b>${hm(DATA.updated)}</b> 확인${pipSwitch()}</div><div class="list">`+chs.map(c=>`<div class="h${(UNREAD[c.id]||[]).length?' new':''}" data-ack="${c.id}" style="--a:${ACC[c.id]}"><a class="chl" href="${esc(c.url)}" target="_blank" title="유튜브 채널 열기"><img src="${esc(c.avatar)}" referrerpolicy="no-referrer">${esc(c.title)}</a>${(UNREAD[c.id]||[]).length?`<em class="nb">NEW +${UNREAD[c.id].length}</em>`:''}<span>구독 ${esc(c.subsText||fmt(c.subs))}</span></div>`+
+   (c.videos||[]).slice(0,2).map(v=>`<a class="it ${isToday(v)?'td':''} ${(UNREAD[c.id]||[]).includes(v.id)?'nv':''}" href="${vurl(v)}" target="_blank"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg"><div class="x"><div class="tt">${esc(v.title)}</div>
     <div class="s">${isToday(v)?'<b>오늘</b> ':''}${md(v.published)} ${hm(v.published)} · 조회 ${fmt(v.views)} · 댓글 ${fmt(v.comments)}</div></div></a>`).join('')).join('')+`</div>`;
  }
  pipWin.document.body.innerHTML=h;
 }
 async function openPip(){
+ try{actx=actx||new AudioContext();actx.resume()}catch(_){}
+ if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();
  if(!('documentPictureInPicture' in window)){alert('작은 창은 PC의 크롬·엣지(116 이상)에서만 됩니다.');return}
  if(pipWin){pipWin.focus();return}
  const [w,h]=PIP_SIZE[pipStyle];
@@ -312,15 +363,19 @@ async function openPip(){
  const doc=pipWin.document;doc.title='유튜브 현황';
  const lk=doc.createElement('link');lk.rel='stylesheet';lk.href=document.querySelector('link[rel=stylesheet]').href;doc.head.append(lk);
  const st=doc.createElement('style');st.textContent=PIP_CSS;doc.head.append(st);
- doc.body.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(!b)return;
+ doc.body.addEventListener('click',e=>{if(e.target.closest('[data-snd]')){localStorage.ytSound=localStorage.ytSound==='off'?'on':'off';if(localStorage.ytSound==='on')chime();renderPip();return}
+  const k=e.target.closest('[data-ack]');if(k)ackCh(k.dataset.ack);
+  const b=e.target.closest('[data-style]');if(!b)return;
   pipStyle=localStorage.ytPip=b.dataset.style;try{pipWin.resizeTo(...PIP_SIZE[pipStyle])}catch(_){}
   renderPip()});
  pipWin.addEventListener('pagehide',()=>{pipWin=null});
+ let ackT=null;doc.body.addEventListener('mouseover',e=>{const k=e.target.closest('[data-ack]');clearTimeout(ackT);if(k&&UNREAD[k.dataset.ack])ackT=setTimeout(()=>ackCh(k.dataset.ack),800)});
  renderPip();
 }
 document.getElementById('pipBtn').onclick=openPip;
 
 const tip=document.getElementById('tip');
+addEventListener('scroll',()=>{tip.style.opacity=0},{passive:true});
 document.addEventListener('mousemove',e=>{
  const t=e.target.closest&&e.target.closest('[data-tip]');
  if(!t){tip.style.opacity=0;return}
