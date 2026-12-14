@@ -50,10 +50,7 @@ h1{margin:0;font-size:26px;letter-spacing:-.02em}
 .seg button{white-space:nowrap}
 @media (max-width:700px){.tabs{gap:16px}.tabs button{font-size:14px}.seg{margin-left:0;width:100%;overflow-x:auto}.wide{padding:14px 14px 16px}}
 #chart [data-go]{cursor:pointer}
-#chart .pulse{animation:pls 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pls{0%{opacity:1}70%{opacity:.25}100%{opacity:1}}
-#chart .tglow{filter:drop-shadow(0 0 6px rgba(225,29,46,.45))}
 #chart .ct.lt{filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.35)) drop-shadow(0 0 4px rgba(0,0,0,.12))}
-#chart .ct.dk{paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:3px;stroke-linejoin:round}
 .kpi.s[data-up]{cursor:pointer}.kpi.s[data-up]:hover .k{background:#eef1f7}
 .flash{animation:flz 2.2s ease-out}
 @keyframes flz{0%,30%{box-shadow:0 0 0 3px var(--a,#1C64F2),0 0 0 9px color-mix(in srgb,var(--a,#1C64F2) 18%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
@@ -164,24 +161,14 @@ function chartUploads(chs,W,H){ // 업로드 달력: 줄 = 채널, 칸 = 날짜
  const n=days.length,L=narrow?40:200,R=narrow?40:104,T=narrow?38:26,gap=6,rows=chs.length,rh=Math.min(58,(H-T-4-(rows-1)*10)/rows),cw=(W-L-R)/n;
  const top=T+Math.max(0,(H-T-(rows*rh+(rows-1)*10))/2-4);
  const mx=Math.max(1,...chs.flatMap(c=>(c.uploadsByDay||[]).map(x=>x.n||0)));let g='';
- const TS=window.TS||'T1',gb=top+rows*rh+(rows-1)*10;
  days.forEach((d,i)=>{const isT=i===n-1,x=L+cw*i;
-  if(isT){
-   if(TS==='T1')g+=`<rect x="${x}" y="0" width="${cw}" height="${H}" rx="10" fill="#fff5f5"/>`;
-   if(TS==='T2')g+=`<rect x="${x+1}" y="${top-8}" width="${cw-2}" height="${gb-top+16}" rx="12" fill="#fff5f5" stroke="#e11d2e" stroke-width="2"/><rect x="${x+cw/2-22}" y="1" width="44" height="20" rx="10" fill="#e11d2e"/>`;
-   if(TS==='T3')g+=`<rect x="${x+cw/2-44}" y="0" width="88" height="21" rx="10.5" fill="#e11d2e"/>`;
-   if(TS==='T5')g+=`<defs><linearGradient id="tg5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e11d2e" stop-opacity=".14"/><stop offset="1" stop-color="#e11d2e" stop-opacity="0"/></linearGradient></defs><rect x="${x}" y="${top-8}" width="${cw}" height="${gb-top+16}" fill="url(#tg5)"/><line x1="${x+1}" x2="${x+1}" y1="20" y2="${gb+8}" stroke="#e11d2e" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${x+1}" cy="20" r="4.5" fill="#e11d2e" class="pulse"/>`;
-  }
-  const tl=isT?(TS==='T3'?`오늘 ${mdk(d.d)}`:TS==='T4'?'● 오늘':'오늘'):'';
-  g+=`<text x="${x+cw/2}" y="15" text-anchor="middle" font-size="${isT&&TS!=='T1'?12:11.5}" fill="${isT?(TS==='T2'||TS==='T3'?'#fff':'#e11d2e'):'#9aa0b2'}" font-weight="${isT?800:500}">${isT?tl:narrow?mdk(d.d).replace('(','</tspan><tspan x="'+(x+cw/2)+'" dy="13">(').replace(/^/,'<tspan>')+'</tspan>':mdk(d.d)}</text>`});
+  g+=`<text x="${x+cw/2}" y="15" text-anchor="middle" font-size="11.5" fill="${isT?'#e11d2e':'#9aa0b2'}" font-weight="${isT?800:500}">${isT?'오늘':narrow?mdk(d.d).replace('(','</tspan><tspan x="'+(x+cw/2)+'" dy="13">(').replace(/^/,'<tspan>')+'</tspan>':mdk(d.d)}</text>`});
  chs.forEach((c,r)=>{const y=top+r*(rh+10),cy=y+rh/2,col=ACC[c.id],ud=(c.uploadsByDay||[]).slice(-cutN);const sum=ud.reduce((s,x)=>s+(x.n||0),0),unk=ud.some(x=>x.n==null),ssum=ud.some(x=>x.n&&x.s==null)?null:ud.reduce((s,x)=>s+(x.s||0),0);
   g+=`<a href="${esc(c.url)}" target="_blank">`+avs(c,16,cy,narrow?12:14)+(narrow?'':`<text data-ch="${c.id}" x="42" y="${cy-2}" font-size="14" font-weight="800" fill="#151826">${esc(c.title)}</text><text data-ch="${c.id}" x="42" y="${cy+15}" font-size="11.5" fill="#9aa0b2">@${esc(c.handle)}</text>`)+'</a>';
   ud.forEach((x,i)=>{const cx=L+cw*i+gap/2,w=cw-gap;
    if(x.n==null){g+=`<rect data-ch="${c.id}" x="${cx}" y="${y}" width="${w}" height="${rh}" rx="8" fill="url(#hatch)" data-go="col-${c.id}" data-tip="${esc(`<b>${esc(c.title)}</b> ${mdk(x.d)} · 기록 전`)}"/>`;return}
-   const op=x.n?.28+.72*x.n/mx:1,isT=i===n-1;
-   if(isT&&TS==='T4')g+=`<rect data-ch="${c.id}" x="${cx-3}" y="${y-3}" width="${w+6}" height="${rh+6}" rx="10" fill="none" stroke="#e11d2e" stroke-width="2.5" class="tglow"/>`;
-   if(isT&&TS==='T3')g+=`<rect data-ch="${c.id}" x="${cx+6}" y="${y+rh+3}" width="${w-12}" height="4" rx="2" fill="#e11d2e"/>`;
-   g+=`<rect data-ch="${c.id}" x="${cx}" y="${y}" width="${w}" height="${rh}" rx="8" fill="${x.n?col:'#f3f4f7'}" fill-opacity="${op}" data-go="${x.n?`g-${c.id}-${fk(x.d)}`:`col-${c.id}`}" data-tip="${esc(`<b>${esc(c.title)}</b> ${mdk(x.d)}${i===n-1?' (오늘)':''} · ${x.n}편${x.s!=null&&x.n?` (롱폼 ${x.n-x.s} · 쇼츠 ${x.s})`:''}${x.n?'<br><span style=&quot;opacity:.7&quot;>눌러서 영상 보기</span>':''}`)}"/>`;
+   const isT=i===n-1,op=x.n?Math.min(1,.28+.72*x.n/mx+(isT?.2:0)):1;  // 오늘 칸만 살짝 진하게
+   g+=`<rect data-ch="${c.id}" x="${cx}" y="${y}" width="${w}" height="${rh}" rx="8" fill="${x.n?col:isT?'#e6e9f0':'#f3f4f7'}" fill-opacity="${op}" data-go="${x.n?`g-${c.id}-${fk(x.d)}`:`col-${c.id}`}" data-tip="${esc(`<b>${esc(c.title)}</b> ${mdk(x.d)}${i===n-1?' (오늘)':''} · ${x.n}편${x.s!=null&&x.n?` (롱폼 ${x.n-x.s} · 쇼츠 ${x.s})`:''}${x.n?'<br><span style=&quot;opacity:.7&quot;>눌러서 영상 보기</span>':''}`)}"/>`;
    if(x.n){const lt=op>.55,cls=lt?'ct lt':'ct dk',sh=x.s,lg=sh==null?null:x.n-sh;
     const parts=sh==null?[`${x.n}편`]:[lg?(narrow?`롱${lg}`:`롱폼${lg}`):null,sh?(narrow?`쇼${sh}`:`쇼츠${sh}`):null].filter(Boolean);
     const lh=narrow?14:17,y0=cy+5-(parts.length-1)*lh/2;
