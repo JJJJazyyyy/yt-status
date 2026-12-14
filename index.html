@@ -22,6 +22,12 @@ h1{margin:0;font-size:26px;letter-spacing:-.02em}
 .hr{margin-left:auto;display:flex;gap:8px;align-items:center}
 .today{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600}
 .today b{color:var(--red)}
+.nbtn{border:1px solid #e3e6ee;background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer}.nbtn.on{color:var(--ink)}
+#noti{position:fixed;inset:0;background:rgba(15,18,30,.38);display:grid;place-items:center;z-index:200;animation:nf .18s}#noti[hidden]{display:none}@keyframes nf{from{opacity:0}}
+.nbox{background:#fff;border-radius:18px;padding:24px 24px 18px;width:min(420px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.nbody>b{font-size:18px}.nbody p{font-size:14px;color:#4b5064;line-height:1.6;margin:10px 0}.nbody .nsm{font-size:12.5px;color:var(--sub)}
+.nex{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f8f9fc;margin:12px 0}.nex img{width:34px;height:34px;border-radius:50%}.nex b{display:block;font-size:13px}.nex span{font-size:12px;color:var(--sub)}
+.nbt{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.ghost{border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--sub);padding:9px 12px;cursor:pointer}
 .btn{display:inline-flex;align-items:center;gap:7px;border:0;background:var(--ink);color:#fff;font:inherit;font-size:13.5px;font-weight:700;border-radius:999px;padding:9px 16px;cursor:pointer}
 .btn:hover{background:#2a2f45}
 /* 가로 그래프 */
@@ -99,7 +105,7 @@ footer{margin-top:22px;color:var(--sub);font-size:12px;line-height:1.7}
 <div class="wrap">
  <header>
   <div class="brand"><span class="ytt" aria-hidden="true"><svg width="28" height="20" viewBox="0 0 28 20"><path d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z" fill="#fff"/><path d="M11.2 14.3 18.5 10l-7.3-4.3z" fill="#FF0000"/></svg></span><div><h1>유튜브 채널 현황판</h1><div class="upd" id="upd">불러오는 중…</div></div></div>
-  <div class="hr"><div class="today" id="today"></div><button class="btn" id="pipBtn" title="다른 프로그램 위에 항상 떠 있는 작은 창"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" stroke="currentColor" stroke-width="2"/><rect x="12" y="11.5" width="7" height="5.5" rx="1.2" fill="currentColor"/></svg>팝업창(PiP) 띄우기</button></div>
+  <div class="hr"><div class="today" id="today"></div><button class="nbtn" id="notiBtn" hidden></button><button class="btn" id="pipBtn" title="다른 프로그램 위에 항상 떠 있는 작은 창"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" stroke="currentColor" stroke-width="2"/><rect x="12" y="11.5" width="7" height="5.5" rx="1.2" fill="currentColor"/></svg>팝업창(PiP) 띄우기</button></div>
  </header>
 
  <section class="wide">
@@ -113,10 +119,11 @@ footer{margin-top:22px;color:var(--sub);font-size:12px;line-height:1.7}
   · 10분마다 새 영상·조회수·좋아요를 확인하고, 구독자·총조회수·댓글 수는 1시간마다 새로 읽습니다.<br>
   · 구독자 수는 유튜브가 반올림해 보여 주는 값입니다. 채널마다 최근 15편까지 보입니다.<br>
   · 7일·30일 편 수 뒤의 '+'와 업로드 그래프의 빗금 칸은 기록이 아직 그 기간을 다 덮지 못했다는 뜻입니다(12/14부터 기록).<br>
-  · '팝업창(PiP) 띄우기'는 PC의 크롬·엣지에서 됩니다. 이 탭을 닫으면 팝업창도 닫힙니다. 로고·채널 이름을 누르면 유튜브 채널로 갑니다.
+  · '팝업창(PiP) 띄우기'는 PC의 크롬·엣지에서 됩니다. '알림 켜기'를 허용하면 새 영상이 윈도우 알림으로 옵니다. 이 탭을 닫으면 팝업창도 닫힙니다. 로고·채널 이름을 누르면 유튜브 채널로 갑니다.
  </footer>
 </div>
 <div id="tip"></div>
+<div id="noti" hidden><div class="nbox"><div class="nbody"></div></div></div>
 <script>
 // 채널 색: 주황·파랑·초록 — 색약 검사 통과(빨강은 '오늘' 강조 전용)
 const ACC={UCGwzqTioRRMp4VdvqTe7unA:'#E8590C',UCgf5g8vvUHkdfv3LFhA3JqQ:'#1C64F2',UCQo8Vucm_5oarEc86RGj1Ew:'#0E9F6E'};
@@ -289,10 +296,6 @@ function render(){
 // ───────── 새 영상 알아채기: 확인 전까지 NEW 표시 + 소리 + 윈도우 알림 + 탭 제목 ─────────
 const LS=(k,d)=>{try{return JSON.parse(localStorage[k])}catch(_){return d}};
 let UNREAD=LS('ytUnread',{});            // {채널id:[영상id…]}
-let actx=null;
-function chime(){if(localStorage.ytSound==='off')return;try{actx=actx||new AudioContext();actx.resume();const t=actx.currentTime;
- [[880,0],[1318.5,.13]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
-  g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.22,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.6);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.65)})}catch(_){}}
 function unreadN(){return Object.values(UNREAD).reduce((a,x)=>a+x.length,0)}
 function saveUnread(){localStorage.ytUnread=JSON.stringify(UNREAD);const n=unreadN();document.title=(n?`(${n}) 새 영상 · `:'')+'유튜브 채널 현황판'}
 function ackCh(id){if(!UNREAD[id])return;delete UNREAD[id];saveUnread();renderPip()}
@@ -302,7 +305,7 @@ function checkNew(){
  if(!seen){localStorage.ytSeen=JSON.stringify(all.map(x=>x.v.id));return}   // 처음 연 날은 기준만 잡음
  const fresh=all.filter(x=>!seen.includes(x.v.id)&&Date.now()-new Date(x.v.published)<36*3600e3);
  if(fresh.length){
-  fresh.forEach(({c,v})=>{(UNREAD[c.id]=UNREAD[c.id]||[]).push(v.id)});saveUnread();chime();
+  fresh.forEach(({c,v})=>{(UNREAD[c.id]=UNREAD[c.id]||[]).push(v.id)});saveUnread();
   if('Notification' in window&&Notification.permission==='granted')fresh.forEach(({c,v})=>{
    const n=new Notification(`${c.title} 새 ${v.short?'쇼츠':'영상'}`,{body:v.title,icon:c.avatar,tag:v.id});
    n.onclick=()=>{open(vurl(v),'_blank');n.close()}});
@@ -328,15 +331,14 @@ const PIP_CSS=`*{box-sizing:border-box}a{color:inherit;text-decoration:none}.chl
 .cell.new,.h.new{animation:fl .5s ease-in-out 6 alternate;background:#fff1f2}@keyframes fl{from{background:#fff}to{background:#ffd5da}}
 .h.new{border-radius:8px;padding:4px 6px;margin-left:-4px;margin-right:-4px}
 .it.nv{border-color:#e11d2e;box-shadow:0 0 0 2px #fecaca}
-.snd{border:0;background:none;font-size:15px;cursor:pointer;padding:4px;flex:none;opacity:.75}.snd:hover{opacity:1}
 .dot{width:7px;height:7px;border-radius:50%;background:#e11d2e;box-shadow:0 0 0 3px #fee2e2;animation:p 1.4s infinite}@keyframes p{50%{box-shadow:0 0 0 6px rgba(225,29,46,.12)}}
-.top{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #eef0f5;font-size:12px;color:#6b7085}.top b{color:#151826}.top .snd{margin-left:auto}
+.top{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #eef0f5;font-size:12px;color:#6b7085}.top b{color:#151826}.top .sw{margin-left:auto}
 .list{height:calc(100vh - 43px);overflow:auto;padding:2px 10px 10px}
 .h{display:flex;align-items:center;gap:7px;font-weight:800;font-size:13px;margin:12px 2px 6px}.h img{width:22px;height:22px;border-radius:50%;outline:2px solid var(--a);outline-offset:1px}.h span{margin-left:auto;font-weight:600;font-size:11.5px;color:#6b7085}
 .it{display:flex;gap:8px;padding:6px;border-radius:8px;margin-bottom:4px;border:1px solid #f0f1f5;color:inherit;text-decoration:none}.it.td{background:#fff4f4;border-color:#fecaca}
 .it img{width:84px;height:47px;border-radius:5px;object-fit:cover;flex:none;background:#eee}.x{min-width:0}
 .tt{font-size:12px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.s{font-size:10.5px;color:#6b7085;margin-top:2px}.s b{color:#e11d2e}`;
-function pipSwitch(){const on=localStorage.ytSound!=='off';return `<button class="snd" data-snd title="새 영상 소리 ${on?'끄기':'켜기'}">${on?'🔔':'🔕'}</button><div class="sw"><button data-style="bar" class="${pipStyle==='bar'?'on':''}">한 줄</button><button data-style="list" class="${pipStyle==='list'?'on':''}">목록</button></div>`}
+function pipSwitch(){return `<div class="sw"><button data-style="bar" class="${pipStyle==='bar'?'on':''}">한 줄</button><button data-style="list" class="${pipStyle==='list'?'on':''}">목록</button></div>`}
 function renderPip(){
  if(!pipWin||!DATA)return;
  const chs=DATA.channels,fresh=v=>Date.now()-new Date(v.published)<60*6e4;
@@ -354,8 +356,6 @@ function renderPip(){
  pipWin.document.body.innerHTML=h;
 }
 async function openPip(){
- try{actx=actx||new AudioContext();actx.resume()}catch(_){}
- if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();
  if(!('documentPictureInPicture' in window)){alert('작은 창은 PC의 크롬·엣지(116 이상)에서만 됩니다.');return}
  if(pipWin){pipWin.focus();return}
  const [w,h]=PIP_SIZE[pipStyle];
@@ -363,16 +363,38 @@ async function openPip(){
  const doc=pipWin.document;doc.title='유튜브 현황';
  const lk=doc.createElement('link');lk.rel='stylesheet';lk.href=document.querySelector('link[rel=stylesheet]').href;doc.head.append(lk);
  const st=doc.createElement('style');st.textContent=PIP_CSS;doc.head.append(st);
- doc.body.addEventListener('click',e=>{if(e.target.closest('[data-snd]')){localStorage.ytSound=localStorage.ytSound==='off'?'on':'off';if(localStorage.ytSound==='on')chime();renderPip();return}
-  const k=e.target.closest('[data-ack]');if(k)ackCh(k.dataset.ack);
+ doc.body.addEventListener('click',e=>{  const k=e.target.closest('[data-ack]');if(k)ackCh(k.dataset.ack);
   const b=e.target.closest('[data-style]');if(!b)return;
   pipStyle=localStorage.ytPip=b.dataset.style;try{pipWin.resizeTo(...PIP_SIZE[pipStyle])}catch(_){}
   renderPip()});
  pipWin.addEventListener('pagehide',()=>{pipWin=null});
+ if('Notification' in window&&Notification.permission==='default'&&localStorage.ytNotiAsk!=='later')setTimeout(()=>notiGuide(),300);
  let ackT=null;doc.body.addEventListener('mouseover',e=>{const k=e.target.closest('[data-ack]');clearTimeout(ackT);if(k&&UNREAD[k.dataset.ack])ackT=setTimeout(()=>ackCh(k.dataset.ack),800)});
  renderPip();
 }
 document.getElementById('pipBtn').onclick=openPip;
+// ───────── 윈도우 알림 안내 ─────────
+function notiGuide(){
+ const p='Notification' in window?Notification.permission:'none';
+ const m=document.getElementById('noti');
+ m.querySelector('.nbody').innerHTML=p==='denied'
+  ?`<b>알림이 막혀 있어요</b><p>주소창 왼쪽 <b>자물쇠(또는 설정) 아이콘 → 알림 → 허용</b>으로 바꾼 뒤 새로고침해 주세요.</p><div class="nbt"><button class="btn" data-n="close">확인</button></div>`
+  :p==='granted'?`<b>알림이 켜져 있어요</b><p>새 영상이 올라오면 화면 오른쪽 아래에 알려 드려요.</p><div class="nbt"><button class="btn" data-n="close">확인</button></div>`
+  :`<b>새 영상 알림 받기</b><p>세 채널에 <b>새 영상이 올라오면</b> 화면 오른쪽 아래에 <b>윈도우 알림</b>으로 알려 드려요.<br>알림을 누르면 그 영상이 바로 열립니다.</p>
+    <div class="nex"><img src="${esc(DATA?.channels?.[1]?.avatar||'')}" referrerpolicy="no-referrer"><div><b>증시포커스 새 영상</b><span>[코스피 시황] 오늘의 주가전망…</span></div></div>
+    <p class="nsm">다음에 뜨는 크롬 창에서 <b>'허용'</b>을 눌러 주세요. 이 현황판 탭이 열려 있을 때만 옵니다.</p>
+    <div class="nbt"><button class="ghost" data-n="later">나중에</button><button class="btn" data-n="ok">알림 받기</button></div>`;
+ m.hidden=false;
+}
+document.getElementById('noti').addEventListener('click',async e=>{const b=e.target.closest('[data-n]');const m=document.getElementById('noti');
+ if(!b){if(e.target===m)m.hidden=true;return}
+ if(b.dataset.n==='later')localStorage.ytNotiAsk='later';
+ if(b.dataset.n==='ok'){m.hidden=true;await Notification.requestPermission();notiBtn();return}
+ m.hidden=true;notiBtn()});
+function notiBtn(){const b=document.getElementById('notiBtn');const p='Notification' in window?Notification.permission:'none';
+ b.hidden=p==='none';b.classList.toggle('on',p==='granted');b.title=p==='granted'?'새 영상 알림 켜짐':'새 영상 알림 켜기';
+ b.innerHTML=p==='granted'?'🔔 알림 켜짐':'🔕 알림 켜기'}
+document.getElementById('notiBtn').onclick=notiGuide;notiBtn();
 
 const tip=document.getElementById('tip');
 addEventListener('scroll',()=>{tip.style.opacity=0},{passive:true});
