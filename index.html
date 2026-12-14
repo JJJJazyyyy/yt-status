@@ -99,7 +99,16 @@ h1{margin:0;font-size:26px;letter-spacing:-.02em}
 .warn{font-size:12px;color:#d93025;margin-bottom:8px}
 #tip{position:fixed;pointer-events:none;background:#151826;color:#fff;font-size:12px;line-height:1.45;padding:7px 10px;border-radius:8px;max-width:280px;z-index:9;opacity:0;transition:opacity .08s}
 footer{margin-top:22px;color:var(--sub);font-size:12px;line-height:1.7}
-@media (max-width:1100px){.grid{grid-template-columns:1fr}.legend{margin-left:0}}
+.ctabs{display:none}
+@media (max-width:1100px){.grid{grid-template-columns:1fr}.legend{margin-left:0}
+ .ctabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;position:sticky;top:0;z-index:20;background:rgba(244,246,250,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 0;margin:-8px 0 10px}
+ .ctabs button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;border:1px solid #e3e6ee;background:#fff;border-radius:12px;padding:8px 6px;font:inherit;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer;position:relative;transition:background .15s,color .15s,border-color .15s}
+ .ctabs button img{width:22px;height:22px;border-radius:50%;flex:none}
+ .ctabs button .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .ctabs button.on{color:var(--ink);border-color:var(--a);box-shadow:inset 0 -3px 0 var(--a),0 2px 8px rgba(20,24,40,.08)}
+ .ctabs button .b{position:absolute;top:-6px;right:-4px;background:#e11d2e;color:#fff;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 6px;line-height:1.5}
+ .grid .col:not(.act){display:none}}
+@media (max-width:420px){.ctabs button{font-size:12px;gap:4px;padding:8px 4px}.ctabs button img{width:18px;height:18px}}
 </style>
 </head>
 <body>
@@ -115,6 +124,7 @@ footer{margin-top:22px;color:var(--sub);font-size:12px;line-height:1.7}
   <div id="chart"></div>
  </section>
 
+ <div class="ctabs" id="ctabs" role="tablist"></div>
  <div class="grid" id="grid"></div>
  <footer>
   · 10분마다 새 영상·조회수·좋아요를 확인하고, 구독자·총조회수·댓글 수는 1시간마다 새로 읽습니다.<br>
@@ -243,8 +253,18 @@ chartBox.addEventListener('mouseover',e=>{const el=e.target.closest('[data-ch]')
  if(!el){chartBox.classList.remove('hl');return}chartBox.classList.add('hl');chartBox.querySelectorAll(`[data-ch="${el.dataset.ch}"]`).forEach(x=>x.classList.add('on'))});
 chartBox.addEventListener('mouseleave',()=>{chartBox.classList.remove('hl')});
 addEventListener('resize',()=>DATA&&renderChart());
+// ───────── 채널 탭(좁은 화면): 고른 채널의 최근 영상만 ─────────
+function curTab(){const ids=DATA.channels.map(c=>c.id);return ids.includes(localStorage.ytTab)?localStorage.ytTab:ids[0]}
+function renderTabs(){const t=curTab();
+ document.getElementById('ctabs').innerHTML=DATA.channels.map(c=>{const nt=(c.videos||[]).filter(isToday).length;
+  return `<button role="tab" aria-selected="${c.id===t}" class="${c.id===t?'on':''}" data-tab="${c.id}" style="--a:${ACC[c.id]}"><img src="${esc(c.avatar)}" alt="" referrerpolicy="no-referrer"><span class="t">${esc(c.title)}</span>${nt?`<span class="b">${nt}</span>`:''}</button>`}).join('');
+ document.querySelectorAll('#grid .col').forEach(x=>x.classList.toggle('act',x.dataset.colch===t))}
+function setTab(id){localStorage.ytTab=id;renderTabs()}
+document.getElementById('ctabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;setTab(b.dataset.tab);
+ const tabs=document.getElementById('ctabs');if(tabs.getBoundingClientRect().top<=1)tabs.scrollIntoView({block:'start'})});
 // ───────── 그래프 ↔ 아래 목록 연동 ─────────
-function jump(id){const el=document.getElementById(id);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});
+function jump(id){let el=document.getElementById(id);if(!el)return;
+ const col=el.closest('[data-colch]');if(col&&getComputedStyle(col).display==='none'){setTab(col.dataset.colch);el=document.getElementById(id)}el.scrollIntoView({behavior:'smooth',block:'center'});
  el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2200)}
 chartBox.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){e.preventDefault();jump(t.dataset.go)}});
 function hlChart(id){chartBox.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));if(!id){chartBox.classList.remove('hl');return}
@@ -295,6 +315,7 @@ function render(){
  if(!S.ch||(S.ch!=='all'&&!d.channels.some(c=>c.id===S.ch)))S.ch='all';
  renderChart();
  document.getElementById('grid').innerHTML=d.channels.map(column).join('');
+ renderTabs();
  renderPip();
 }
 // ───────── 새 영상 알아채기: 확인 전까지 NEW 표시 + 소리 + 윈도우 알림 + 탭 제목 ─────────
