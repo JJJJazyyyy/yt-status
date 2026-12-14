@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>유튜브 채널 현황판</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'><rect width='52' height='52' rx='14' fill='%23e50914'/><g transform='translate(12 16)'><path d='M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z' fill='%23fff'/><path d='M11.2 14.3 18.5 10l-7.3-4.3z' fill='%23e50914'/></g></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--ink:#151826;--sub:#6b7085;--mute:#9aa0b2;--line:#eef0f5;--red:#e11d2e}
@@ -13,6 +14,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Vari
 .wrap{max-width:1440px;margin:0 auto;padding:28px 24px 60px}
 header{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 h1{margin:0;font-size:26px;letter-spacing:-.02em}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.ytt{width:52px;height:52px;border-radius:14px;background:linear-gradient(145deg,#ff2a2a,#d90000);display:grid;place-items:center;box-shadow:0 6px 16px rgba(220,0,0,.25);flex:none}
+@media (max-width:700px){.brand{gap:11px}.ytt{width:42px;height:42px;border-radius:12px}.ytt svg{width:23px;height:16px}}
 .upd{color:var(--sub);font-size:13px;line-height:1.5}
 .upd b{color:var(--ink);font-weight:600}
 .hr{margin-left:auto;display:flex;gap:8px;align-items:center}
@@ -89,7 +93,7 @@ footer{margin-top:22px;color:var(--sub);font-size:12px;line-height:1.7}
 <body>
 <div class="wrap">
  <header>
-  <div><h1>유튜브 채널 현황판</h1><div class="upd" id="upd">불러오는 중…</div></div>
+  <div class="brand"><span class="ytt" aria-hidden="true"><svg width="28" height="20" viewBox="0 0 28 20"><path d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z" fill="#fff"/><path d="M11.2 14.3 18.5 10l-7.3-4.3z" fill="#FF0000"/></svg></span><div><h1>유튜브 채널 현황판</h1><div class="upd" id="upd">불러오는 중…</div></div></div>
   <div class="hr"><div class="today" id="today"></div><button class="btn" id="pipBtn" title="다른 프로그램 위에 항상 떠 있는 작은 창"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" stroke="currentColor" stroke-width="2"/><rect x="12" y="11.5" width="7" height="5.5" rx="1.2" fill="currentColor"/></svg>팝업창(PiP) 띄우기</button></div>
  </header>
 
