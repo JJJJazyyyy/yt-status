@@ -167,7 +167,7 @@ function chartUploads(chs,W,H){ // 업로드 달력: 줄 = 채널, 칸 = 날짜
   g+=`<a href="${esc(c.url)}" target="_blank">`+avs(c,16,cy,narrow?12:14)+(narrow?'':`<text data-ch="${c.id}" x="42" y="${cy-2}" font-size="14" font-weight="800" fill="#151826">${esc(c.title)}</text><text data-ch="${c.id}" x="42" y="${cy+15}" font-size="11.5" fill="#9aa0b2">@${esc(c.handle)}</text>`)+'</a>';
   ud.forEach((x,i)=>{const cx=L+cw*i+gap/2,w=cw-gap;
    if(x.n==null){g+=`<rect data-ch="${c.id}" x="${cx}" y="${y}" width="${w}" height="${rh}" rx="8" fill="url(#hatch)" data-go="col-${c.id}" data-tip="${esc(`<b>${esc(c.title)}</b> ${mdk(x.d)} · 기록 전`)}"/>`;return}
-   const isT=i===n-1,op=x.n?Math.min(1,.28+.72*x.n/mx+(isT?.2:0)):1;  // 오늘 칸만 살짝 진하게
+   const isT=i===n-1,op=x.n?(isT?1:.72):1;  // 색은 편 수와 상관없이 같게, 오늘 칸만 살짝 진하게
    g+=`<rect data-ch="${c.id}" x="${cx}" y="${y}" width="${w}" height="${rh}" rx="8" fill="${x.n?col:isT?'#e6e9f0':'#f3f4f7'}" fill-opacity="${op}" data-go="${x.n?`g-${c.id}-${fk(x.d)}`:`col-${c.id}`}" data-tip="${esc(`<b>${esc(c.title)}</b> ${mdk(x.d)}${i===n-1?' (오늘)':''} · ${x.n}편${x.s!=null&&x.n?` (롱폼 ${x.n-x.s} · 쇼츠 ${x.s})`:''}${x.n?'<br><span style=&quot;opacity:.7&quot;>눌러서 영상 보기</span>':''}`)}"/>`;
    if(x.n){const lt=op>.55,cls=lt?'ct lt':'ct dk',sh=x.s,lg=sh==null?null:x.n-sh;
     const parts=sh==null?[`${x.n}편`]:[lg?(narrow?`롱${lg}`:`롱폼${lg}`):null,sh?(narrow?`쇼${sh}`:`쇼츠${sh}`):null].filter(Boolean);
@@ -223,7 +223,7 @@ function renderChart(){
  document.getElementById('chM').innerHTML=METRICS.map(([k,t])=>`<button class="${S.m===k?'on':''}" data-m="${k}">${t}</button>`).join('');
  document.getElementById('chCh').innerHTML=[['all','전체',null],...d.channels.map(c=>[c.id,c.title,ACC[c.id]])].map(([k,t,col])=>`<button class="${S.ch===k?'on':''}" data-ch-pick="${k}">${col?`<span class="sw" style="background:${col}"></span>`:''}${esc(t)}</button>`).join('');
  const since=d.channels[0]?.snaps?.[0]?.t;
- document.getElementById('cSub').textContent={uploads:'최근 14일 동안 하루에 올린 편 수 · 진할수록 많이 올린 날 · 빗금은 기록 전',
+ document.getElementById('cSub').textContent={uploads:'최근 14일 동안 하루에 올린 롱폼·쇼츠 수 · 오늘 칸은 조금 진하게 · 빗금은 기록 전',
   views:'최근 영상 중 조회수 상위 10편 · 줄을 누르면 영상으로 이동',
   subs:multi?'기록 시작 대비 늘어난 구독자 · 1시간마다 기록':'구독자 수 · 1시간마다 기록',
   total:multi?'기록 시작 대비 늘어난 총조회수 · 1시간마다 기록':'총조회수 · 1시간마다 기록'}[S.m];

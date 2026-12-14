@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-14T06:20:01.862440+00:00",
- "fullUpdated": "2026-12-14T06:20:01.862440+00:00",
+ "updated": "2026-12-14T06:21:01.439700+00:00",
+ "fullUpdated": "2026-12-14T05:20:55.877996+00:00",
  "channels": [
   {
    "handle": "Stock-Hideout",
@@ -238,11 +238,6 @@
      "t": "2026-12-14T05:20+00:00",
      "subs": 1350,
      "views": 350697
-    },
-    {
-     "t": "2026-12-14T06:20+00:00",
-     "subs": 1350,
-     "views": 350697
     }
    ],
    "ok": true
@@ -253,8 +248,8 @@
    "url": "https://www.youtube.com/@market-focus_korea",
    "title": "증시포커스",
    "avatar": "https://yt3.googleusercontent.com/hCRriq53i5xSKiX-wt8talho1CZlnj3LzQLr9svJkKrFDzwaFI1Am0ohJHqA1PRkv9Fo8PrODns=s900-c-k-c0x00ffffff-no-rj",
-   "subsText": "360명",
-   "subs": 360,
+   "subsText": "359명",
+   "subs": 359,
    "views": 25657,
    "videoCount": 25,
    "uploads7": 15,
@@ -339,8 +334,8 @@
      "id": "5h9j_XaJ3YI",
      "title": "[코스피 시황 12.14 삼전닉스 주가전망] 코스피 7,500 간다 / 5천에 던지지 마라 / 연말 대반등 랠리! #삼성전자 #하이닉스 #코스피 #시황",
      "published": "2026-12-13T20:30:29+00:00",
-     "views": 10550,
-     "likes": 235,
+     "views": 10479,
+     "likes": 234,
      "short": false,
      "comments": 12
     },
@@ -348,7 +343,7 @@
      "id": "W5ilVy5o8Nk",
      "title": "[코스피 시황 12.14 삼전닉스 주가전망] 연말 호재 2개 나왔다! 흔들릴 때 담아라! 산타 랠리 다시 온다!! #삼성전자 #하이닉스 #코스피 #시황",
      "published": "2026-12-12T20:30:28+00:00",
-     "views": 5286,
+     "views": 5283,
      "likes": 212,
      "short": false,
      "comments": 12
@@ -357,7 +352,7 @@
      "id": "4bqsljvo2ok",
      "title": "[코스피 시황 12.12 삼전닉스 주가전망] 외국인 매도 안 끝났다 / 섣불리 줍지 마라 / 월요일 2차 하락 조심! #삼성전자 #하이닉스 #코스피 #시황",
      "published": "2026-12-11T20:30:39+00:00",
-     "views": 6686,
+     "views": 6685,
      "likes": 176,
      "short": false,
      "comments": 22
@@ -375,7 +370,7 @@
      "id": "WEUuNlHdIJ0",
      "title": "[삼성전자 12.11 주가전망] 금요일 폭락은 가짜다 / TSMC·머스크가 증명했다 / 다음주 대반등 시작된다! #삼성전자 #주가전망 #반도체 #삼성전자 #하이닉스 #코스피 #시황",
      "published": "2026-12-11T09:45:18+00:00",
-     "views": 2570,
+     "views": 2550,
      "likes": 93,
      "short": false,
      "comments": 2
@@ -384,7 +379,7 @@
      "id": "iIPtoKucdQE",
      "title": "[코스피 시황 12.12 삼전닉스 주가전망] 메모리 너무 귀하다 / 삼전·닉스 지금 담아라 / 연말 대폭등 랠리 2탄! #삼성전자 #하이닉스 #코스피 #시황",
      "published": "2026-12-10T12:55:09+00:00",
-     "views": 505,
+     "views": 500,
      "likes": 12,
      "short": false,
      "comments": 2
@@ -474,7 +469,7 @@
    "history": [
     {
      "date": "2026-12-14",
-     "subs": 360,
+     "subs": 359,
      "views": 25657
     }
    ],
@@ -482,11 +477,6 @@
     {
      "t": "2026-12-14T05:20+00:00",
      "subs": 359,
-     "views": 25657
-    },
-    {
-     "t": "2026-12-14T06:20+00:00",
-     "subs": 360,
      "views": 25657
     }
    ],
@@ -561,7 +551,7 @@
     {
      "d": "12-11",
      "n": 1,
-     "s": 1
+     "s": 0
     },
     {
      "d": "12-12",
@@ -586,7 +576,7 @@
      "published": "2026-12-11T07:25:23+00:00",
      "views": 40,
      "likes": 7,
-     "short": true,
+     "short": false,
      "comments": 0
     }
    ],
@@ -600,11 +590,6 @@
    "snaps": [
     {
      "t": "2026-12-14T05:20+00:00",
-     "subs": 448,
-     "views": 36
-    },
-    {
-     "t": "2026-12-14T06:20+00:00",
      "subs": 448,
      "views": 36
     }
