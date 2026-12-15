@@ -354,10 +354,12 @@ let pipWin=null,pipStyle=localStorage.ytPip||'bar';
 const PIP_CSS=`*{box-sizing:border-box}a{color:inherit;text-decoration:none}.chl{display:flex;align-items:center;gap:7px;min-width:0}.chl:hover{text-decoration:underline}.cell .chl img:hover,.h .chl:hover img{transform:scale(1.08)}img{transition:transform .15s}body{margin:0;font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;background:#fff;color:#151826;overflow:hidden}
 .sw{display:flex;border:1px solid #e3e6ee;border-radius:8px;overflow:hidden;flex:none}.sw button{border:0;background:#fff;font:inherit;font-size:11.5px;font-weight:700;color:#6b7085;padding:5px 9px;cursor:pointer}.sw button.on{background:#151826;color:#fff}
 .bar{display:flex;align-items:center;height:100vh;padding:0 8px 0 4px;gap:4px}
-.cell{flex:1;min-width:0;display:flex;gap:8px;align-items:center;padding:0 12px;height:46px;box-shadow:inset 0 -3px 0 var(--a);border-right:1px solid #eceef3}
+.cell{flex:1;min-width:0;display:flex;gap:8px;align-items:center;padding:0 10px;height:46px;box-shadow:inset 0 -3px 0 var(--a);border-right:1px solid #eceef3}
 .cell img{width:30px;height:30px;border-radius:50%;flex:none}.cell .nm{font-weight:800;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px}
-.v{display:flex;gap:8px;font-size:11.5px;color:#6b7085;white-space:nowrap}.v b{color:#151826}.v .hot{color:#e11d2e;font-weight:700}
+.v{display:flex;gap:6px;font-size:11.5px;color:#6b7085;white-space:nowrap;min-width:0;overflow:hidden}.v>*{flex:none}.v .ag{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.v b{color:#151826}.v .hot{color:#e11d2e;font-weight:700}
 i{font-style:normal;font-weight:700;font-size:.92em;color:#9aa0b2;margin-left:2px}i.u{color:#059669}i.dn{color:#e11d2e}
+.l1{display:flex;align-items:center;gap:6px;min-width:0}.l1 .nm{min-width:0}.l1 .nb{flex:none}
+.av{position:relative;flex:none}.ab{position:absolute;top:-5px;right:-6px;min-width:17px;height:17px;border-radius:9px;background:#e11d2e;color:#fff;font-style:normal;font-size:10.5px;font-weight:800;display:grid;place-items:center;padding:0 4px;box-shadow:0 0 0 2px #fff;animation:nb 1s ease-in-out infinite alternate}
 .nb{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:#e11d2e;border-radius:5px;padding:1px 6px;animation:nb 1s ease-in-out infinite alternate}
 @keyframes nb{to{background:#ff5a67}}
 .cell.new,.h.new{animation:fl .5s ease-in-out 6 alternate;background:#fff1f2}@keyframes fl{from{background:#fff}to{background:#ffd5da}}
@@ -379,8 +381,9 @@ function renderPip(){
  if(pipStyle==='bar'){
   h=`<div class="bar">`+chs.map(c=>{const v0=(c.videos||[])[0],nt=(c.videos||[]).filter(isToday).length;
    const un=(UNREAD[c.id]||[]).length;
-   return `<div class="cell${un?' new':''}" data-ack="${c.id}" style="--a:${ACC[c.id]}" title="${esc(v0?'최근: '+v0.title:'')}"><a class="chl" href="${esc(c.url)}" target="_blank" title="유튜브 채널 열기"><img src="${esc(c.avatar)}" referrerpolicy="no-referrer"></a><div style="min-width:0"><a class="nm chl" href="${esc(c.url)}" target="_blank" title="유튜브 채널 열기">${esc(c.title)}${v0&&fresh(v0)?'<span class="dot" title="1시간 안에 새 영상"></span>':''}</a>
-    <div class="v"><b>${esc(c.subsText||fmt(c.subs))}${pd(c)}</b><span class="${nt?'hot':''}">오늘 ${nt}편</span>${un?`<em class="nb">NEW +${un}</em>`:`<span>${v0?ago(v0.published):'—'}</span>`}</div></div></div>`}).join('')+pipSwitch()+`</div>`;
+   const line2=`<div class="v"><b>${esc(c.subsText||fmt(c.subs))}${pd(c)}</b><span class="${nt?'hot':''}">오늘 ${nt}편</span><span class="ag">${v0?ago(v0.published):'—'}</span></div>`;
+   return `<div class="cell${un?' new':''}" data-ack="${c.id}" style="--a:${ACC[c.id]}" title="${esc(v0?'최근: '+v0.title:'')}"><a class="chl av" href="${esc(c.url)}" target="_blank" title="유튜브 채널 열기"><img src="${esc(c.avatar)}" referrerpolicy="no-referrer">${un?`<em class="ab" title="확인 안 한 새 영상 ${un}편">${un}</em>`:''}</a><div style="min-width:0;flex:1"><div class="l1"><a class="nm chl" href="${esc(c.url)}" target="_blank" title="유튜브 채널 열기">${esc(c.title)}${v0&&fresh(v0)?'<span class="dot" title="1시간 안에 새 영상"></span>':''}</a></div>
+    ${line2}</div></div>`}).join('')+pipSwitch()+`</div>`;
  }else{
   h=`<div class="top">유튜브 현황 · <b>${hm(DATA.updated)}</b> 확인${pipSwitch()}</div><div class="list">`+chs.map(c=>`<div class="h${(UNREAD[c.id]||[]).length?' new':''}" data-ack="${c.id}" style="--a:${ACC[c.id]}"><a class="chl" href="${esc(c.url)}" target="_blank" title="유튜브 채널 열기"><img src="${esc(c.avatar)}" referrerpolicy="no-referrer">${esc(c.title)}</a>${(UNREAD[c.id]||[]).length?`<em class="nb">NEW +${UNREAD[c.id].length}</em>`:''}<span>구독 ${esc(c.subsText||fmt(c.subs))}${pd(c)}</span></div>`+
    (c.videos||[]).slice(0,2).map(v=>`<a class="it ${isToday(v)?'td':''} ${(UNREAD[c.id]||[]).includes(v.id)?'nv':''}" href="${vurl(v)}" target="_blank"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg"><div class="x"><div class="tt">${esc(v.title)}</div>
