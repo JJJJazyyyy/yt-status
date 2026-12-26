@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-26T14:50:01.528689+00:00",
- "fullUpdated": "2026-12-26T14:30:01.524633+00:00",
+ "updated": "2026-12-26T20:50:01.872561+00:00",
+ "fullUpdated": "2026-12-26T20:30:01.858390+00:00",
  "channels": [
   {
    "handle": "Stock-Hideout",
@@ -10,7 +10,7 @@
    "avatar": "https://yt3.googleusercontent.com/PbgcDHXsYC59DWzwm6pmhC2tlaWeC2zca6e-yqKeInnRu-Yg0Tz8hFSCKe0StXTX3Jb6TwNcEA=s900-c-k-c0x00ffffff-no-rj",
    "subsText": "1.42천명",
    "subs": 1420,
-   "views": 457589,
+   "views": 462816,
    "videoCount": 175,
    "uploads7": 22,
    "exact7": true,
@@ -18,11 +18,6 @@
    "exact30": false,
    "lastUpload": "2026-12-26T10:45:28+00:00",
    "uploadsByDay": [
-    {
-     "d": "12-13",
-     "n": 2,
-     "s": 1
-    },
     {
      "d": "12-14",
      "n": 4,
@@ -87,6 +82,11 @@
      "d": "12-26",
      "n": 2,
      "s": 1
+    },
+    {
+     "d": "12-27",
+     "n": 0,
+     "s": 0
     }
    ],
    "videos": [
@@ -94,7 +94,7 @@
      "id": "C5cZ5XmtQVM",
      "title": "코스피, 외국인이 판 새해 7번 중 6번 하락… 이번엔? #shorts",
      "published": "2026-12-26T10:45:28+00:00",
-     "views": 1061,
+     "views": 1339,
      "likes": 4,
      "short": true,
      "comments": 1
@@ -103,7 +103,7 @@
      "id": "0tpqcgcmono",
      "title": "코스피 20년 돌려 보니 연말에 들고 간 개미 절반이 물렸다!! 삼성전자 주가 전망, 1월 6일 외국인 '이 숫자' 모르면 또 털립니다 (삼성전자,하이닉스)",
      "published": "2026-12-26T10:15:18+00:00",
-     "views": 115,
+     "views": 182,
      "likes": 3,
      "short": false,
      "comments": 1
@@ -112,7 +112,7 @@
      "id": "JmTN57ECCtg",
      "title": "하이닉스, 미국 반도체 규제 시작된 날 4번 중 3번은 조용했다 #shorts",
      "published": "2026-12-25T10:30:07+00:00",
-     "views": 1586,
+     "views": 1623,
      "likes": 6,
      "short": true,
      "comments": 3
@@ -121,7 +121,7 @@
      "id": "JefTSadlbz8",
      "title": "코스피 삼성전자 주가 전망, 트럼프 하루 만에 뒤집었다!! 하이닉스 5.21% 폭락시킨 그 법 서명한다, 월요일 아침에 털리지 말고 '이 가격' 보세요 (삼성전자,하이닉스)",
      "published": "2026-12-25T10:00:19+00:00",
-     "views": 583,
+     "views": 607,
      "likes": 14,
      "short": false,
      "comments": 1
@@ -130,7 +130,7 @@
      "id": "-prKSotd3Ug",
      "title": "코스피 기관 7조 매수, 배당 받고 튀면? 지난 3번은 이랬습니다 #shorts",
      "published": "2026-12-24T10:45:09+00:00",
-     "views": 1907,
+     "views": 1930,
      "likes": 10,
      "short": true,
      "comments": 1
@@ -139,7 +139,7 @@
      "id": "FQPJQLMPuQ8",
      "title": "코스피 삼성전자 배당 노린 기관 7조 싹쓸이!! 29일에 던지고 튀면 개미만 설거지당합니다 (삼성전자,하이닉스)",
      "published": "2026-12-24T10:15:06+00:00",
-     "views": 2718,
+     "views": 2754,
      "likes": 22,
      "short": false,
      "comments": 3
@@ -148,7 +148,7 @@
      "id": "PYf-Q25F5SY",
      "title": "삼성전자, 배당 마지막 날 외국인 1조 6천억 던졌다… 이번 28일은? #shorts",
      "published": "2026-12-23T22:30:11+00:00",
-     "views": 28645,
+     "views": 29004,
      "likes": 75,
      "short": true,
      "comments": 7
@@ -157,7 +157,7 @@
      "id": "nMUPuRBlU3I",
      "title": "코스피 삼성전자 주가 전망, 배당 '이 날'까지 사도 됩니까? 석 달 전 외국인은 마지막 날 1조 6천억 던졌습니다!! 28일 전에 꼭 보세요 (삼성전자,하이닉스)",
      "published": "2026-12-23T22:00:12+00:00",
-     "views": 2206,
+     "views": 2361,
      "likes": 13,
      "short": false,
      "comments": 1
@@ -166,7 +166,7 @@
      "id": "vGkFm18EF9w",
      "title": "삼성전자, 344만 주 던지던 JP모간이 오늘 매도 0주 #shorts",
      "published": "2026-12-23T10:45:19+00:00",
-     "views": 2530,
+     "views": 2564,
      "likes": 7,
      "short": true,
      "comments": 1
@@ -175,7 +175,7 @@
      "id": "wHQ1QpV8QF0",
      "title": "코스피 삼성전자 주가 전망, 344만 주 던진 JP모간이 오늘은 왜 한 주도 안 팔았나? (삼성전자,하이닉스)",
      "published": "2026-12-23T10:15:13+00:00",
-     "views": 176,
+     "views": 178,
      "likes": 9,
      "short": false,
      "comments": 1
@@ -184,7 +184,7 @@
      "id": "OLu92eHVHjA",
      "title": "코스피, 美 반도체 규제 5번 중 4번은 버텼다…삼성전자·하이닉스 이번엔? #shorts",
      "published": "2026-12-23T00:26:15+00:00",
-     "views": 1498,
+     "views": 1502,
      "likes": 6,
      "short": true,
      "comments": 1
@@ -202,7 +202,7 @@
      "id": "uO97pKCMtVk",
      "title": "삼성전자, 메릴린치 296만 주 던져도 17만 8천 안 깨졌다 #shorts",
      "published": "2026-12-22T13:45:51+00:00",
-     "views": 1719,
+     "views": 1726,
      "likes": 3,
      "short": true,
      "comments": 1
@@ -291,6 +291,11 @@
      "date": "2026-12-26",
      "subs": 1420,
      "views": 457589
+    },
+    {
+     "date": "2026-12-27",
+     "subs": 1420,
+     "views": 462816
     }
    ],
    "snaps": [
@@ -1783,6 +1788,36 @@
      "t": "2026-12-26T14:30+00:00",
      "subs": 1420,
      "views": 457589
+    },
+    {
+     "t": "2026-12-26T15:30+00:00",
+     "subs": 1420,
+     "views": 457589
+    },
+    {
+     "t": "2026-12-26T16:30+00:00",
+     "subs": 1420,
+     "views": 462816
+    },
+    {
+     "t": "2026-12-26T17:30+00:00",
+     "subs": 1420,
+     "views": 462816
+    },
+    {
+     "t": "2026-12-26T18:30+00:00",
+     "subs": 1420,
+     "views": 462816
+    },
+    {
+     "t": "2026-12-26T19:30+00:00",
+     "subs": 1420,
+     "views": 462816
+    },
+    {
+     "t": "2026-12-26T20:30+00:00",
+     "subs": 1420,
+     "views": 462816
     }
    ],
    "ok": true
@@ -1795,19 +1830,14 @@
    "avatar": "https://yt3.googleusercontent.com/hCRriq53i5xSKiX-wt8talho1CZlnj3LzQLr9svJkKrFDzwaFI1Am0ohJHqA1PRkv9Fo8PrODns=s900-c-k-c0x00ffffff-no-rj",
    "subsText": "475명",
    "subs": 475,
-   "views": 68338,
+   "views": 68647,
    "videoCount": 54,
-   "uploads7": 18,
+   "uploads7": 17,
    "exact7": true,
    "uploads30": 45,
    "exact30": false,
    "lastUpload": "2026-12-26T01:15:04+00:00",
    "uploadsByDay": [
-    {
-     "d": "12-13",
-     "n": 1,
-     "s": 0
-    },
     {
      "d": "12-14",
      "n": 2,
@@ -1872,6 +1902,11 @@
      "d": "12-26",
      "n": 2,
      "s": 1
+    },
+    {
+     "d": "12-27",
+     "n": 0,
+     "s": 0
     }
    ],
    "videos": [
@@ -1879,7 +1914,7 @@
      "id": "XxKDKOyuz0c",
      "title": "[삼성전자 12.28 주가전망] 삼성전자 월요일 던지면 땅을 친다! 연기금 1조 7,500억 쓸어 담았다! 대반전 터진다! #삼성전자 #하이닉스 #코스피 #삼전닉스 #shorts",
      "published": "2026-12-26T01:15:04+00:00",
-     "views": 1240,
+     "views": 1319,
      "likes": 5,
      "short": true,
      "comments": 0
@@ -1888,16 +1923,16 @@
      "id": "16379Ene5Cs",
      "title": "[코스피 시황 12.28 삼전닉스 주가전망] 반도체 대형악재 떴다! 물린 분들 월요일 줍지 마라! 대폭락 터진다! #삼성전자 #하이닉스 #코스피 #시황 #삼전닉스",
      "published": "2026-12-26T00:00:34+00:00",
-     "views": 330,
-     "likes": 24,
+     "views": 410,
+     "likes": 27,
      "short": false,
-     "comments": 3
+     "comments": 4
     },
     {
      "id": "uIkDiNux0-g",
      "title": "[코스피 시황 12.28 삼전닉스 주가전망] 39조 큰손 움직였다! 삼전 8,034억 쓸어 담았다! 수혜주 12종목 봐라! #삼성전자 #하이닉스 #코스피 #삼전닉스 #shorts",
      "published": "2026-12-24T20:30:04+00:00",
-     "views": 58,
+     "views": 66,
      "likes": 2,
      "short": true,
      "comments": 0
@@ -1906,8 +1941,8 @@
      "id": "vzFv_PLd8VU",
      "title": "[코스피 시황 12.28 삼전닉스 주가전망] 월요일 절대 팔지 마라! 39조 큰손 들어온다! 대폭등 시작된다! #삼성전자 #하이닉스 #코스피 #시황 #삼전닉스",
      "published": "2026-12-24T15:15:05+00:00",
-     "views": 1711,
-     "likes": 70,
+     "views": 1843,
+     "likes": 71,
      "short": false,
      "comments": 5
     },
@@ -1915,7 +1950,7 @@
      "id": "Cb6sQyw6PTU",
      "title": "[코스피 시황 12.24 삼전닉스 주가전망] 스페이스X 엔비디아 칩 330조 산다! 삼전닉스 팔지 마라! HBM 터진다! #삼성전자 #하이닉스 #코스피 #삼전닉스 #shorts",
      "published": "2026-12-23T23:15:14+00:00",
-     "views": 1240,
+     "views": 1247,
      "likes": 4,
      "short": true,
      "comments": 0
@@ -1924,8 +1959,8 @@
      "id": "BHBG9KfskGQ",
      "title": "[코스피 시황 12.24 삼전닉스 주가전망] 오늘 사면 후회한다! 월요일까지 줍지 마라! 대폭락 조심해라! #삼성전자 #하이닉스 #코스피 #시황 #삼전닉스",
      "published": "2026-12-23T21:45:13+00:00",
-     "views": 1103,
-     "likes": 35,
+     "views": 1154,
+     "likes": 36,
      "short": false,
      "comments": 1
     },
@@ -1933,7 +1968,7 @@
      "id": "hsx4uJvf_Q8",
      "title": "[코스피 시황 12.24 삼전닉스 주가전망] 메모리 계약 5년에서 7년으로! 절대 팔지 마라! 2033년까지 간다! #삼성전자 #하이닉스 #코스피 #삼전닉스 #shorts",
      "published": "2026-12-23T13:25:16+00:00",
-     "views": 1207,
+     "views": 1211,
      "likes": 4,
      "short": true,
      "comments": 0
@@ -1942,7 +1977,7 @@
      "id": "XGTi5E8sM8U",
      "title": "[코스피 시황 12.24 삼전닉스 주가전망] 하락장 끝 신호 떴다! 지금 팔면 손해다! 연말 대반등 랠리! #삼성전자 #하이닉스 #코스피 #시황 #삼전닉스",
      "published": "2026-12-23T12:15:15+00:00",
-     "views": 479,
+     "views": 503,
      "likes": 28,
      "short": false,
      "comments": 4
@@ -1951,7 +1986,7 @@
      "id": "q1iMtxXMnAo",
      "title": "[코스피 시황 12.23 삼전닉스 주가전망] 미국 반도체 급락의 반전! 겁먹고 던지지 마라! 한국은 먼저 맞았다! #삼성전자 #하이닉스 #코스피 #삼전닉스 #shorts",
      "published": "2026-12-22T22:00:32+00:00",
-     "views": 1246,
+     "views": 1249,
      "likes": 5,
      "short": true,
      "comments": 0
@@ -1969,7 +2004,7 @@
      "id": "nRDarNzpINk",
      "title": "[코스피 시황 12.23 삼전닉스 주가전망] 삼전닉스 급락시킨 법안의 반전! 겁먹고 던지지 마라! 중국 추격 늦어진다! #삼성전자 #하이닉스 #코스피 #삼전닉스 #shorts",
      "published": "2026-12-22T12:45:02+00:00",
-     "views": 1397,
+     "views": 1399,
      "likes": 8,
      "short": true,
      "comments": 0
@@ -2076,6 +2111,11 @@
      "date": "2026-12-26",
      "subs": 475,
      "views": 68338
+    },
+    {
+     "date": "2026-12-27",
+     "subs": 475,
+     "views": 68647
     }
    ],
    "snaps": [
@@ -3568,6 +3608,36 @@
      "t": "2026-12-26T14:30+00:00",
      "subs": 475,
      "views": 68338
+    },
+    {
+     "t": "2026-12-26T15:30+00:00",
+     "subs": 475,
+     "views": 68647
+    },
+    {
+     "t": "2026-12-26T16:30+00:00",
+     "subs": 475,
+     "views": 68647
+    },
+    {
+     "t": "2026-12-26T17:30+00:00",
+     "subs": 475,
+     "views": 68647
+    },
+    {
+     "t": "2026-12-26T18:30+00:00",
+     "subs": 475,
+     "views": 68647
+    },
+    {
+     "t": "2026-12-26T19:30+00:00",
+     "subs": 475,
+     "views": 68647
+    },
+    {
+     "t": "2026-12-26T20:30+00:00",
+     "subs": 475,
+     "views": 68647
     }
    ],
    "ok": true
@@ -3578,8 +3648,8 @@
    "url": "https://www.youtube.com/@K-stock-tv",
    "title": "케이경제연구소",
    "avatar": "https://yt3.googleusercontent.com/Yj-n9Ga-Hvdqei01vp9fBjfRlKhBnNAofDdzhWJ47-5g4dL-P4YXZ0zucL_aLllW69MkqSUYGw=s900-c-k-c0x00ffffff-no-rj",
-   "subsText": "447명",
-   "subs": 447,
+   "subsText": "446명",
+   "subs": 446,
    "views": 53,
    "videoCount": 1,
    "uploads7": 0,
@@ -3588,11 +3658,6 @@
    "exact30": true,
    "lastUpload": "2026-12-11T07:25:23+00:00",
    "uploadsByDay": [
-    {
-     "d": "12-13",
-     "n": 0,
-     "s": 0
-    },
     {
      "d": "12-14",
      "n": 0,
@@ -3655,6 +3720,11 @@
     },
     {
      "d": "12-26",
+     "n": 0,
+     "s": 0
+    },
+    {
+     "d": "12-27",
      "n": 0,
      "s": 0
     }
@@ -3734,6 +3804,11 @@
     {
      "date": "2026-12-26",
      "subs": 447,
+     "views": 53
+    },
+    {
+     "date": "2026-12-27",
+     "subs": 446,
      "views": 53
     }
    ],
@@ -5221,6 +5296,36 @@
     {
      "t": "2026-12-26T14:30+00:00",
      "subs": 447,
+     "views": 53
+    },
+    {
+     "t": "2026-12-26T15:30+00:00",
+     "subs": 447,
+     "views": 53
+    },
+    {
+     "t": "2026-12-26T16:30+00:00",
+     "subs": 446,
+     "views": 53
+    },
+    {
+     "t": "2026-12-26T17:30+00:00",
+     "subs": 446,
+     "views": 53
+    },
+    {
+     "t": "2026-12-26T18:30+00:00",
+     "subs": 446,
+     "views": 53
+    },
+    {
+     "t": "2026-12-26T19:30+00:00",
+     "subs": 446,
+     "views": 53
+    },
+    {
+     "t": "2026-12-26T20:30+00:00",
+     "subs": 446,
      "views": 53
     }
    ],
